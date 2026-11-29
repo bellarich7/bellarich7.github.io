@@ -29,7 +29,7 @@
 <meta name="theme-color" content="#0B1933">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Serif+KR:wght@200;300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Serif+KR:wght@200;300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#0B1933;
@@ -849,6 +849,85 @@ h2 em{font-style:normal;color:var(--gold-d)}
   .m-points p{padding-left:58px}
   .footer__in{flex-direction:column;align-items:flex-start}
 }
+/* ===================================================================
+   2026-11-29 · 플랜 탭 버튼 시안 3 수정안 rev2 — 컬러 코딩 매칭형
+   버튼 색 = 실제 플랜 카드 색 (--plan-life #14243F · --plan-suc #7F5423 · --plan-fin #455E4D)
+     · 미선택 : 종이 바탕 + 제목 글자·왼쪽 8px 띠·숫자 칩을 그 플랜 색으로 꽉 채움
+     · 선택   : 그 플랜 색으로 통째로 채움(열리는 카드와 같은 색) + 골드 하단 띠
+   안내 문구: 골드 ↓ 아이콘 + 흰 배지로 키워 눈에 띄게 (CSS만, HTML 그대로)
+   ※ 페이지 앞쪽 @media(max-width:900px)의 .tab 값을 아래 모바일 규칙이 덮도록
+     스타일시트 맨 끝에 둡니다.
+   =================================================================== */
+
+/* ---------- ② 안내 문구: 눈에 띄는 안내 배지 ---------- */
+.sol-hint{
+  display:inline-flex;align-items:center;gap:12px;
+  margin:0 0 clamp(16px,1.6vw,20px);padding:9px 19px 9px 9px;
+  background:#FFFDF8;border:1px solid rgba(154,123,87,.55);border-radius:999px;
+  box-shadow:0 12px 24px -20px rgba(11,25,51,.85);
+  font-family:var(--sans);font-size:15px;font-weight:700;line-height:1.45;
+  letter-spacing:-.005em;color:#14243F;
+}
+.sol-hint::before{
+  content:"\2193";width:30px;height:30px;flex:0 0 30px;display:inline-grid;place-items:center;
+  border-radius:50%;background:linear-gradient(160deg,var(--gold-l),var(--gold));
+  color:#33230F;font-size:15px;font-weight:800;line-height:1;letter-spacing:0;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 2px 5px -3px rgba(80,55,20,.65);
+}
+
+/* ---------- ① 플랜 버튼: 실제 카드 색 그대로 ---------- */
+.tabs{gap:clamp(12px,1.5vw,18px);margin-bottom:clamp(30px,3.6vw,46px);align-items:stretch}
+.tab{
+  box-sizing:border-box;word-break:keep-all;
+  font-family:var(--sans);font-weight:800;
+  font-size:clamp(19px,1.58vw,22px);line-height:1.32;letter-spacing:-.022em;
+  padding:22px 22px 22px 24px;min-height:98px;border-radius:10px;
+  border-style:solid;border-width:1.5px;background:#FFFDF8;
+}
+/* 미선택: 종이 바탕 + 그 플랜 색(제목 글자·8px 왼쪽 띠·숫자 칩)을 꽉 채워 */
+#tab-life{color:#14243F;border-color:rgba(20,36,63,.34);border-left:8px solid #14243F}
+#tab-suc{color:#7F5423;border-color:rgba(127,84,35,.36);border-left:8px solid #7F5423}
+#tab-fin{color:#455E4D;border-color:rgba(69,94,77,.38);border-left:8px solid #455E4D}
+.tab b{
+  flex:0 0 auto;width:46px;height:46px;display:inline-grid;place-items:center;border-radius:10px;
+  font-family:var(--latin);font-size:17px;font-weight:700;color:#fff;letter-spacing:.02em;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+}
+#tab-life b{background:#14243F}
+#tab-suc b{background:#7F5423}
+#tab-fin b{background:#455E4D}
+/* 선택됨 = 그 플랜 색으로 통째로 채움 (열리는 카드와 같은 색) */
+.tab[aria-selected="true"]{font-weight:800}
+#tab-life[aria-selected="true"]{background:#14243F;border-color:#14243F;color:#FFFFFF;box-shadow:0 22px 38px -26px rgba(20,36,63,.95)}
+#tab-suc[aria-selected="true"]{background:#7F5423;border-color:#7F5423;color:#FFFFFF;box-shadow:0 22px 38px -26px rgba(127,84,35,.95)}
+#tab-fin[aria-selected="true"]{background:#455E4D;border-color:#455E4D;color:#FFFFFF;box-shadow:0 22px 38px -26px rgba(69,94,77,.95)}
+/* 숫자 칩은 선택되면 테두리만 남김 — #tab-… b(배경색)보다 우선하도록 ID 선택자로 씁니다 */
+.tab[aria-selected="true"] b,
+#tab-life[aria-selected="true"] b,
+#tab-suc[aria-selected="true"] b,
+#tab-fin[aria-selected="true"] b{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.72)}
+/* '지금 열림' 표시는 사이트 공통 골드 하단 띠 하나로만 */
+.tab::after{height:3px;left:-1px;right:-1px;bottom:-1px;border-radius:0 0 9px 9px;background:var(--gold)}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.tab:hover:not([aria-selected="true"]){transform:translateY(-2px)}
+#tab-life:hover:not([aria-selected="true"]){background:#F2F3F6;border-color:rgba(20,36,63,.62);border-left-color:#14243F;box-shadow:0 18px 28px -22px rgba(11,25,51,.5)}
+#tab-suc:hover:not([aria-selected="true"]){background:#F9F1E6;border-color:rgba(127,84,35,.64);border-left-color:#7F5423;box-shadow:0 18px 28px -22px rgba(11,25,51,.5)}
+#tab-fin:hover:not([aria-selected="true"]){background:#F0F4F0;border-color:rgba(69,94,77,.66);border-left-color:#455E4D;box-shadow:0 18px 28px -22px rgba(11,25,51,.5)}
+@media(max-width:900px){
+  .tabs{gap:10px;margin-bottom:26px}
+  .sol-hint{display:flex;width:100%;border-radius:14px;gap:10px;
+    padding:9px 13px 9px 9px;font-size:13.5px;line-height:1.5;margin-bottom:14px}
+  .sol-hint::before{width:26px;height:26px;flex:0 0 26px;font-size:13px}
+  .tab{padding:14px 14px 14px 16px;min-height:0;font-size:17.5px;line-height:1.34;border-radius:9px}
+  #tab-life,#tab-suc,#tab-fin{border-left-width:6px}
+  .tab b{width:38px;height:38px;font-size:15px;margin-left:12px}
+  .tab::after{border-radius:0 0 8px 8px}
+}
+/* 태블릿 폭(601~900px): 제목이 세 줄로 끊기지 않도록 숫자 칩을 줄입니다 */
+@media(min-width:601px) and (max-width:900px){
+  .tab{padding:12px 12px 12px 13px;font-size:15.5px;gap:9px}
+  .tab b{width:32px;height:32px;font-size:13px;margin-left:8px}
+}
 </style>
 </head>
 <body>
@@ -1102,9 +1181,9 @@ h2 em{font-style:normal;color:var(--gold-d)}
 
       <p class="sol-hint">플랜 버튼을 누르면 각 플랜의 메뉴가 열립니다</p>
       <div class="tabs rv" role="tablist" aria-label="솔루션 카테고리">
-        <button class="tab" role="tab" id="tab-life" aria-controls="panel-life" aria-selected="true">법인CEO 생애주기별 부동산 플랜 <b>07</b></button>
-        <button class="tab" role="tab" id="tab-suc" aria-controls="panel-suc" aria-selected="false">__SUC_NAME__ <b>05</b></button>
-        <button class="tab" role="tab" id="tab-fin" aria-controls="panel-fin" aria-selected="false">법인 재무·경영지원 플랜 <b>06</b></button>
+        <button class="tab" role="tab" id="tab-life" aria-controls="panel-life" aria-selected="true">법인CEO 생애주기별 부동산&nbsp;플랜 <b>07</b></button>
+        <button class="tab" role="tab" id="tab-suc" aria-controls="panel-suc" aria-selected="false">부동산·가업 승계&nbsp;플랜 <b>05</b></button>
+        <button class="tab" role="tab" id="tab-fin" aria-controls="panel-fin" aria-selected="false">법인 재무·경영지원&nbsp;플랜 <b>06</b></button>
       </div>
 
       <div class="panel" id="panel-life" role="tabpanel" aria-labelledby="tab-life">
