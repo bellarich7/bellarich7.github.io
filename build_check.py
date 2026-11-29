@@ -6,7 +6,8 @@ This script makes a self-hosted copy that can be served from
 https://bellarich7.github.io/check/ :
 
   1. inlines quiz-data.js and venn-diagram.png so the page needs no sibling files
-     (og-image.png stays a sibling file, only for social preview meta tags),
+     (og-check-v2.png stays a sibling file, only for social preview meta tags;
+     the old og-image.png is kept on disk but no longer referenced),
   2. points canonical / og / twitter / JSON-LD / Kakao share image at the new path,
   3. points the data-collection endpoint at SUBMIT_ENDPOINT. It is set to the
      1분 진단 backend Apps Script web app (bellarichtest@gmail.com, deployed for
@@ -92,6 +93,16 @@ def rewrite_endpoint(html: str) -> str:
 
 def rewrite_metadata(html: str) -> str:
     html = OLD_BASE_RE.sub(NEW_BASE, html)
+    # 카톡·문자 미리보기는 제목 한 줄만 보이게 한다 — og:description / twitter:description
+    # (미리보기 회색 줄)은 남기지 않는다. robots·일반 meta description 은 그대로 둔다.
+    html = re.sub(r'\n[ \t]*<meta (?:property="og:description"|name="twitter:description")[^>]*>', '', html)
+    # 미리보기 이미지는 1안(og-check-v2.png). 카톡이 같은 주소의 옛 이미지를 며칠
+    # 캐시하므로 og-image.png 를 덮어쓰지 않고 새 파일명을 가리키게 한다.
+    html = re.sub(
+        r'(<meta (?:property="og:image"|name="twitter:image") content=")' + re.escape(NEW_BASE) + r'og-image\.png"',
+        r'\g<1>' + NEW_BASE + 'og-check-v2.png"',
+        html,
+    )
     # JSON-LD used og-image.svg / favicon.svg, neither of which exists; point the
     # structured-data image at the real preview file.
     html = html.replace('"logo": "' + NEW_BASE + 'favicon.svg"',
