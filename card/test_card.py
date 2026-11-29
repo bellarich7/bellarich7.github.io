@@ -91,12 +91,14 @@ with sync_playwright() as p:
                 k:parseFloat(getComputedStyle(document.querySelector('.info__k')).fontSize),
                 lt:parseFloat(getComputedStyle(document.querySelector('.lk__t')).fontSize)}; }""")
     print('blocks', blocks)
-    check(abs(blocks['info'] - blocks['links']) <= 12,
-          'info %.0f ≈ links %.0f (±12)' % (blocks['info'], blocks['links']))
-    check(52 <= blocks['lkH'] <= 60, 'link row height %.0f in 52~60' % blocks['lkH'])
+    # 위계 균형: 연락처 블록(.info) 과 링크 4줄(.links) 높이 — 2026-11-30 링크 행을
+    # 54→60px(아이콘 42px·제목 16px)로 키우면서 링크 블록이 연락처보다 약 20px 높아졌다
+    check(-4 <= blocks['links'] - blocks['info'] <= 34,
+          'info %.0f ≈ links %.0f (-4~+34)' % (blocks['info'], blocks['links']))
+    check(58 <= blocks['lkH'] <= 66, 'link row height %.0f in 58~66' % blocks['lkH'])
     check(68 <= blocks['rowH'] <= 74, 'contact row height %.0f in 68~74' % blocks['rowH'])
     check(blocks['v'] > blocks['k'] + 2, 'value font %.1f > label %.1f' % (blocks['v'], blocks['k']))
-    check(blocks['lt'] >= 13.5, 'link label font %.1f >= 13.5' % blocks['lt'])
+    check(blocks['lt'] >= 15.5, 'link label font %.1f >= 15.5' % blocks['lt'])
 
     # 히어로: 사진 캔버스 비율 = 스테이지 비율 → 크롭 없음, 페이지 배경 = 캔버스 가장자리 회색
     hero = pg.evaluate("""() => { const s=document.querySelector('.hero__stage'), i=document.querySelector('.hero__photo img');
