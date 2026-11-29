@@ -922,6 +922,37 @@ h2 em{font-style:normal;color:var(--gold-d)}
   .tab{padding:12px 12px 12px 13px;font-size:15.5px;gap:9px}
   .tab b{width:32px;height:32px;font-size:13px;margin-left:8px}
 }
+/* ---------- 4개 섹션 헤더 통일 (2026-11-29 자영님 지시) ----------
+   About CEO(히어로 캡션) · 철학 · 솔루션 · 컨택트의 라벨(작은 영문 캡션)과 큰 제목을
+   같은 크기·서체·굵기·자간으로 맞춘다. 배경만 다르므로 색만 배경에 맞춰 바꾼다.
+   - 라벨: 골드 · 600 · 자간 .24em · 앞의 짧은 선 22px — 맨 위 About CEO와 같은 모양
+   - 제목: Noto Serif KR 600 · clamp(26px,2.6vw,34px) · 자간 -.01em — About CEO와 같은 크기
+     (철학 50px, 솔루션 42px, 컨택트 46px로 제각각이던 제목을 About CEO(34px)와 같은 값으로 — PC 34px / 폰 26px)
+   - 밝은 바탕: 라벨 --gold-d, 제목 #0B1424 / 네이비 바탕: 라벨 --gold-l, 제목 #FFF */
+:root{--sec-title:clamp(26px,2.6vw,34px)}
+.eyebrow,.hero__cred-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;
+  font-family:var(--sans);font-size:clamp(11px,.85vw,12.5px);font-weight:600;line-height:1.5;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--gold-d);
+}
+.eyebrow::before,.hero__cred-eyebrow::before{
+  content:"";flex:0 0 auto;width:22px;height:1px;background:currentColor;opacity:.9}
+/* 철학 섹션은 본문 문단 규칙(.philo__text p)이 라벨까지 먹어 22px 회색이 됐다.
+   라벨을 그 규칙보다 확실히 세워 둔다. */
+.philo__text .eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;
+  font-family:var(--sans);font-size:clamp(11px,.85vw,12.5px);font-weight:600;line-height:1.5;
+  letter-spacing:.24em;color:var(--gold-d)}
+/* 큰 제목 — 네 곳 모두 같은 서체·굵기·크기·자간 (섹션별 규칙보다 뒤에 두어 덮는다) */
+.philo__text h2,.sol__head h2,.contact h2,.hero__cred-name,.hero__cred-name b{
+  font-family:var(--serif);font-weight:600;font-size:var(--sec-title);
+  line-height:1.42;letter-spacing:-.01em;
+}
+.philo__text h2,.sol__head h2{color:#0B1424}
+.contact h2,.hero__cred-name,.hero__cred-name b{color:#FFF}
+.hero__cred-name{line-height:1.24}
+/* 네이비 바탕(About CEO·컨택트)은 라벨도 밝은 골드로 */
+.hero .hero__cred-eyebrow,.section--navy .eyebrow{color:var(--gold-l)}
+.hero .hero__cred-eyebrow::before,.section--navy .eyebrow::before{background:var(--gold-l)}
 </style>
 </head>
 <body>
