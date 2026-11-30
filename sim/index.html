@@ -254,6 +254,26 @@ table.t tr.is-cur td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 .doc{margin:0 0 clamp(12px,2vw,18px);border:1px solid rgba(11,25,51,.1);border-radius:10px;overflow:hidden;background:#fff}
 .doc:last-child{margin-bottom:0}
 .doc img{display:block;width:100%;height:auto}
+/* 출자안내서 모달 맨 위 — 3호 전체 PDF(7p) 열람·다운로드 */
+.guide-pdf{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap;
+  margin:0 0 clamp(12px,2vw,18px);padding:clamp(13px,2.2vw,17px) clamp(13px,2.4vw,20px);
+  border:1px solid rgba(154,123,87,.42);border-radius:12px;
+  background:linear-gradient(180deg,#FFFDF9,#FAF3E6)}
+.guide-pdf__txt{flex:1 1 250px;min-width:0}
+.guide-pdf__t{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:#0B1933;letter-spacing:-.01em}
+.guide-pdf__badge{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#7A5C3A;
+  background:#fff;border:1px solid rgba(154,123,87,.4);border-radius:999px;padding:3px 8px}
+.guide-pdf__d{margin-top:5px;font-size:12px;line-height:1.65;color:#475569}
+.guide-pdf__acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:0 0 auto}
+.guide-pdf__btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+  padding:0 16px;border-radius:9px;font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+  border:1px solid transparent;
+  transition:background .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease)}
+.guide-pdf__btn svg{flex:0 0 auto;width:15px;height:15px}
+.guide-pdf__btn--open{background:var(--navy);color:#fff}
+.guide-pdf__btn--open:hover{background:var(--navy-2)}
+.guide-pdf__btn--dl{background:#fff;color:var(--navy);border-color:rgba(11,25,51,.26)}
+.guide-pdf__btn--dl:hover{background:#F4F0E9;border-color:rgba(11,25,51,.4)}
 .doc-empty{padding:clamp(22px,4vw,38px) clamp(16px,3vw,28px);border:1px dashed rgba(154,123,87,.5);
   border-radius:12px;background:#fff;text-align:center}
 .doc-empty__t{font-family:var(--serif);font-size:clamp(16px,2vw,19px);font-weight:600;color:var(--navy)}
@@ -307,6 +327,10 @@ body.is-modal{overflow:hidden}
   .apply__btn{width:100%;min-height:56px;padding:0 18px;font-size:15.5px}
   .doc-item{flex-wrap:wrap}
   .doc-item__badge{margin-left:0}
+  .guide-pdf{padding:13px 12px;gap:11px}
+  .guide-pdf__txt{flex:1 1 100%}
+  .guide-pdf__acts{width:100%;grid-template-columns:1fr 1fr}
+  .guide-pdf__btn{min-height:46px;padding:0 8px;font-size:12.5px}
   .eq{grid-template-columns:1fr auto;gap:1px 10px;padding:6px 0}
   .eq__l{grid-column:1/-1;font-size:11.5px;color:var(--muted)}
   .eq__f{text-align:left;font-size:12.5px}
@@ -569,9 +593,12 @@ body.is-modal{overflow:hidden}
 
 <!-- ============================================================
      자료실 모달 — 4호·5호 모집 때 바꾸는 곳
-     1) 출자안내서 이미지: sim/assets/guide-1.png · guide-2.png 두 파일만 교체
+     1) 출자안내서 전체 PDF(7p): sim/assets/bellarich-3ho-guide.pdf 파일만 같은 이름으로 갈아끼우고,
+        아래 #docGuide 안 a[download] 의 파일명(벨라리치개인투자조합_3호_출자안내서.pdf)만 고치면 됩니다.
+        (만들기: sim/make_guide_pdf.py — downloads/벨라리치3호_출자안내서/ 7장 PNG → PDF)
+     2) 출자안내서 이미지: sim/assets/guide-1.png · guide-2.png 두 파일만 교체
         (같은 파일명으로 덮어쓰면 페이지·버튼은 그대로 둬도 됩니다)
-     2) 출자신청서류: 아래 #docDocs 의 01번(doc-sec) 안 a.doc-empty__link 에 파일 주소(PDF·HWP 등)를
+     3) 출자신청서류: 아래 #docDocs 의 01번(doc-sec) 안 a.doc-empty__link 에 파일 주소(PDF·HWP 등)를
         넣고 hidden 을 지우면 바로 그 서류를 내려받습니다.
      ============================================================ -->
 <div class="modal" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docModalTitle" hidden>
@@ -586,6 +613,20 @@ body.is-modal{overflow:hidden}
     </div>
     <div class="modal__body">
       <section id="docGuide">
+        <div class="guide-pdf">
+          <div class="guide-pdf__txt">
+            <p class="guide-pdf__t">출자안내서 전체 PDF <span class="guide-pdf__badge">7페이지</span></p>
+            <p class="guide-pdf__d">표지부터 Q&amp;A까지 7페이지 전체를 한 파일로 보시거나 저장하실 수 있습니다.</p>
+          </div>
+          <div class="guide-pdf__acts">
+            <a class="guide-pdf__btn guide-pdf__btn--open" href="assets/bellarich-3ho-guide.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3 11 13"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>전체 PDF 열기
+            </a>
+            <a class="guide-pdf__btn guide-pdf__btn--dl" href="assets/bellarich-3ho-guide.pdf" download="벨라리치개인투자조합_3호_출자안내서.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF 다운로드
+            </a>
+          </div>
+        </div>
         <figure class="doc"><img src="assets/guide-1.png" alt="벨라리치 개인투자조합 출자안내서 — 출자 개요와 운용구조" loading="lazy"></figure>
         <figure class="doc"><img src="assets/guide-2.png" alt="벨라리치 개인투자조합 출자안내서 — 소득공제와 수익률" loading="lazy"></figure>
       </section>
