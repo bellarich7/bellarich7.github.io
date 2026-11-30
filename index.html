@@ -427,22 +427,16 @@ h2 em{font-style:normal;color:var(--gold-d)}
 
 /* ---------- philosophy ---------- */
 .philo__grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(36px,6vw,88px);align-items:center}
-.venn{display:flex;flex-direction:column;align-items:center;gap:clamp(22px,3vw,32px);width:min(480px,100%);margin:0 auto}
-.venn__stage{position:relative;width:100%;aspect-ratio:1/.86}
-.venn__c{position:absolute;width:58%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(11,25,51,.55);background:rgba(197,164,126,.22)}
-.venn__c--top{left:21%;top:0}
-.venn__c--left{left:0;bottom:0}
-.venn__c--right{right:0;bottom:0}
-.venn__c--left,.venn__c--right{border-color:rgba(11,25,51,.55);background:rgba(197,164,126,.22)}
-.venn__core{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:20%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 50% 45%,rgba(168,132,84,.95),rgba(197,164,126,.62) 55%,rgba(197,164,126,.18) 74%,rgba(197,164,126,0) 84%);
-  box-shadow:0 0 0 1px rgba(168,132,84,.35)}
-.venn__label{position:absolute;font-size:21px;line-height:1.45;letter-spacing:-.01em;color:#0B1933;text-align:center;font-weight:700}
-.venn__label small{display:block;font-size:14px;letter-spacing:.14em;color:#8A6A3E;margin-top:3px;font-weight:700}
-.venn__label--top{left:50%;top:11%;transform:translateX(-50%)}
-.venn__label--left{left:20%;bottom:15%;transform:translateX(-50%)}
-.venn__label--right{left:80%;bottom:15%;transform:translateX(-50%)}
-.venn__arrow{position:absolute;left:50%;top:69%;transform:translateX(-50%);color:var(--gold-d);font-size:12px}
+.venn{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.1vw,26px);width:min(500px,100%);margin:0 auto}
+/* 2026-11-30: 철학 섹션 벤다이어그램을 1분 진단지(/check/)에 들어 있던 도판으로 교체.
+   CFP 로고 · 가는 선 원 세 개 · 교집합을 관통해 아래로 내려가는 긴 화살표 구성은 그대로 두고,
+   선 색만 홈페이지 남색(--ink) 한 톤으로 맞춰 인라인 SVG로 그린다(어떤 폭에서도 또렷하게). */
+.venn__stage{width:100%}
+.venn__svg{display:block;width:100%;height:auto}
+.venn__svg .venn__ring{fill:none;stroke:#0B1933;stroke-opacity:.62;stroke-width:2.6}
+.venn__svg text{font-family:var(--sans);font-weight:700;fill:#0B1933;text-anchor:middle;letter-spacing:-.02em}
+.venn__svg .venn__shaft{stroke:#0B1933;stroke-width:6}
+.venn__svg .venn__head{fill:#0B1933}
 .venn__out{width:100%;text-align:center;
   font-family:var(--serif);font-size:clamp(18px,1.95vw,25px);line-height:1.68;color:#1B2537;font-weight:600}
 .venn__out b{display:block;font-weight:700;color:#0B1933;font-size:1.06em;letter-spacing:.02em;margin-bottom:4px}
@@ -518,11 +512,11 @@ h2 em{font-style:normal;color:var(--gold-d)}
    탭 버튼을 없애고 3개 솔루션을 한 화면에 모두 펼친다. 각 갈래는 클릭되지 않는
    섹션 헤더(포인트 컬러 = 원래 탭 색 남색·앰버·세이지)와, 그 아래 자기 플랜 수만큼의
    제목-only 단추 한 줄로 이루어진다. 단추는 각 /plan/{slug}/ 상세로 그대로 링크한다. */
-.solgroup{--sg:#14243F;margin:0 0 clamp(30px,3.4vw,42px)}
+.solgroup{--sg:#14243F;--sg-h:#1F3557;margin:0 0 clamp(30px,3.4vw,42px)}
 .solgroup:last-of-type{margin-bottom:0}
-.solgroup--life{--sg:#14243F}
-.solgroup--suc{--sg:#7F5423}
-.solgroup--fin{--sg:#455E4D}
+.solgroup--life{--sg:#14243F;--sg-h:#1F3557}
+.solgroup--suc{--sg:#7F5423;--sg-h:#946733}
+.solgroup--fin{--sg:#455E4D;--sg-h:#557061}
 .solgroup__head{display:flex;align-items:center;gap:13px;padding:0 0 11px;position:relative;
   border-bottom:1px solid rgba(11,25,51,.15)}
 .solgroup__head::before{content:"";flex:0 0 auto;width:5px;height:clamp(21px,1.9vw,26px);border-radius:2px;background:var(--sg)}
@@ -535,15 +529,17 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .solrow--5{--n:5}
 .solrow--4{--n:4}
 .solbtn{display:flex;align-items:center;justify-content:center;text-align:center;
-  min-height:58px;padding:10px 11px;border-radius:5px;background:#fff;
-  border:1px solid rgba(11,25,51,.14);color:#17233A;
+  min-height:58px;padding:10px 11px;border-radius:5px;background:var(--sg);
+  border:1px solid var(--sg);color:#FFFFFF;
+  box-shadow:0 9px 18px -15px rgba(11,25,51,.6);
   font-family:var(--sans);font-size:clamp(13px,1.02vw,14.5px);font-weight:600;
   line-height:1.38;letter-spacing:-.012em;word-break:keep-all;text-wrap:balance;
   transition:background .28s var(--ease),color .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease)}
-.solbtn:hover{background:var(--sg);border-color:var(--sg);color:#F8F5EE;transform:translateY(-2px);
+.solbtn:hover{background:var(--sg-h);border-color:var(--sg-h);color:#FFFFFF;transform:translateY(-2px);
   box-shadow:0 16px 26px -20px rgba(11,25,51,.75)}
-.solbtn:active{transform:translateY(0)}
-.solbtn:focus-visible{outline-color:var(--sg)}
+.solbtn:active{background:var(--sg-h);border-color:var(--sg-h);transform:translateY(0);
+  box-shadow:0 6px 12px -12px rgba(11,25,51,.6)}
+.solbtn:focus-visible{outline-color:var(--gold)}
 .solcta{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;
   margin-top:clamp(30px,3.4vw,44px);padding:clamp(17px,2vw,24px) clamp(20px,2.6vw,30px);
   border:1px solid rgba(154,123,87,.42);border-radius:4px;background:#F2E9DA}
@@ -940,7 +936,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
   .hero__cred{border-top-color:rgba(197,164,126,.26);padding-bottom:clamp(30px,6vw,46px)}
   .hero__scroll{display:none}
   .philo__grid{grid-template-columns:1fr;gap:44px}
-  .venn{width:min(340px,88%)}
+  .venn{width:min(352px,94%)}
   .about__top{gap:30px}
   .about__body{grid-template-columns:1fr;gap:14px}
   .br-logo--nav{height:30px}
@@ -1325,14 +1321,19 @@ h2 em{font-style:normal;color:var(--gold-d)}
         <div class="rv">
           <div class="venn" aria-hidden="true">
             <div class="venn__stage">
-              <div class="venn__c venn__c--top"></div>
-              <div class="venn__c venn__c--left"></div>
-              <div class="venn__c venn__c--right"></div>
-              <div class="venn__core"></div>
-              <div class="venn__label venn__label--top">CFP 자산관리<small>ASSET</small></div>
-              <div class="venn__label venn__label--left">부동산<small>전문가</small></div>
-              <div class="venn__label venn__label--right">법인<small>전문가</small></div>
-              <div class="venn__arrow">▼</div>
+              <svg class="venn__svg" viewBox="95 18 444 470" role="presentation" focusable="false">
+                <circle class="venn__ring" cx="317" cy="158" r="130"/>
+                <circle class="venn__ring" cx="237" cy="298" r="130"/>
+                <circle class="venn__ring" cx="397" cy="298" r="130"/>
+                <image href="data:image/png;base64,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" x="279" y="55" width="85" height="57"/>
+                <text x="317" y="150" font-size="30">자산관리</text>
+                <text x="197" y="303" font-size="30">부동산</text>
+                <text x="197" y="343" font-size="30">전문가</text>
+                <text x="437" y="303" font-size="30">법인</text>
+                <text x="437" y="343" font-size="30">전문가</text>
+                <line class="venn__shaft" x1="317" y1="251" x2="317" y2="428"/>
+                <path class="venn__head" d="M304 422 H330 L317 470 Z"/>
+              </svg>
             </div>
             <div class="venn__out"><b>“ 법인특화 부동산자산관리 ”</b>세 분야의 교집합에서<br>융합모델을 찾다</div>
           </div>
