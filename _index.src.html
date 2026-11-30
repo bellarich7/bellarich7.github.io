@@ -512,6 +512,59 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .panel .card{padding:26px 24px;min-height:240px}
 .panel .card h3{font-size:clamp(18px,1.55vw,20px);font-weight:600}
 .panel .card p{font-size:14.5px;line-height:1.82;font-weight:500}
+
+/* ---------- 솔루션 3갈래 — 접지 않고 모두 펼침 + 제목 단추 한 줄 (2026-11-30 자영님 지시) ----------
+   탭 버튼을 없애고 3개 솔루션을 한 화면에 모두 펼친다. 각 갈래는 클릭되지 않는
+   섹션 헤더(포인트 컬러 = 원래 탭 색 남색·앰버·세이지)와, 그 아래 자기 플랜 수만큼의
+   제목-only 단추 한 줄로 이루어진다. 단추는 각 /plan/{slug}/ 상세로 그대로 링크한다. */
+.solgroup{--sg:#14243F;margin:0 0 clamp(30px,3.4vw,42px)}
+.solgroup:last-of-type{margin-bottom:0}
+.solgroup--life{--sg:#14243F}
+.solgroup--suc{--sg:#7F5423}
+.solgroup--fin{--sg:#455E4D}
+.solgroup__head{display:flex;align-items:center;gap:13px;padding:0 0 11px;position:relative;
+  border-bottom:1px solid rgba(11,25,51,.15)}
+.solgroup__head::before{content:"";flex:0 0 auto;width:5px;height:clamp(21px,1.9vw,26px);border-radius:2px;background:var(--sg)}
+.solgroup__head::after{content:"";position:absolute;left:0;bottom:-1px;width:74px;height:3px;border-radius:2px;background:var(--sg)}
+.solgroup__title{flex:1;margin:0;font-family:var(--serif);font-weight:600;
+  font-size:clamp(19px,1.72vw,23px);line-height:1.4;letter-spacing:-.015em;color:var(--sg);word-break:keep-all}
+.solrow{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));
+  gap:clamp(7px,.85vw,11px);margin-top:14px}
+.solrow--6{--n:6}
+.solrow--5{--n:5}
+.solrow--4{--n:4}
+.solbtn{display:flex;align-items:center;justify-content:center;text-align:center;
+  min-height:58px;padding:10px 11px;border-radius:5px;background:#fff;
+  border:1px solid rgba(11,25,51,.14);color:#17233A;
+  font-family:var(--sans);font-size:clamp(13px,1.02vw,14.5px);font-weight:600;
+  line-height:1.38;letter-spacing:-.012em;word-break:keep-all;text-wrap:balance;
+  transition:background .28s var(--ease),color .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease)}
+.solbtn:hover{background:var(--sg);border-color:var(--sg);color:#F8F5EE;transform:translateY(-2px);
+  box-shadow:0 16px 26px -20px rgba(11,25,51,.75)}
+.solbtn:active{transform:translateY(0)}
+.solbtn:focus-visible{outline-color:var(--sg)}
+.solcta{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;
+  margin-top:clamp(30px,3.4vw,44px);padding:clamp(17px,2vw,24px) clamp(20px,2.6vw,30px);
+  border:1px solid rgba(154,123,87,.42);border-radius:4px;background:#F2E9DA}
+.solcta p{margin:0;font-size:15px;line-height:1.65;font-weight:500;color:#2B2318}
+.solcta .btn{flex:0 0 auto}
+@media(max-width:900px){
+  .solgroup{margin-bottom:26px}
+  .solgroup__head{gap:10px;padding-bottom:9px}
+  .solgroup__head::before{width:4px}
+  .solgroup__head::after{width:54px;height:2.5px}
+  .solgroup__title{font-size:17px;letter-spacing:-.01em}
+  .solrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+  .solbtn{min-height:48px;padding:9px 8px;font-size:13.2px;line-height:1.36}
+  .solcta{margin-top:26px;padding:16px 18px;gap:13px}
+  .solcta p{font-size:14px;line-height:1.6}
+  .solcta .btn{width:100%;justify-content:center}
+}
+/* 태블릿 폭(601~900px): 단추 두 개가 너무 넓어지지 않게 3열로 */
+@media(min-width:601px) and (max-width:900px){
+  .solrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .solbtn{min-height:52px;font-size:13.5px}
+}
 .card::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--gold);transition:width .5s var(--ease)}
 .card:hover{transform:translateY(-4px);border-color:rgba(197,164,126,.55);box-shadow:0 26px 50px -32px rgba(11,25,51,.4)}
 .card:hover::before{width:100%}
@@ -1323,52 +1376,51 @@ h2 em{font-style:normal;color:var(--gold-d)}
       <div class="sol__head rv">
         <p class="eyebrow">Solutions</p>
         <h2>법인과 부동산을 잇는<br>솔루션 <em>메뉴</em></h2>
-        <p class="lead">법인CEO의 생애주기를 따라가는 부동산 플랜, __SUC_NAME__, 그리고 법인 재무·경영지원 플랜. 세 갈래의 메뉴에서 지금 필요한 전략을 고르시면, 카드를 눌러 상세 내용을 확인하실 수 있습니다.</p>
+        <p class="lead">법인CEO의 생애주기를 따라가는 부동산 플랜, __SUC_NAME__, 그리고 법인 재무·경영지원 플랜. 세 갈래의 메뉴에서 지금 필요한 전략을 고르시면, 플랜 단추를 눌러 상세 내용을 확인하실 수 있습니다.</p>
       </div>
 
-      <p class="sol-hint">플랜 버튼을 누르면 각 플랜의 메뉴가 열립니다</p>
-      <div class="tabs rv" role="tablist" aria-label="솔루션 카테고리">
-        <button class="tab" role="tab" id="tab-life" aria-controls="panel-life" aria-selected="true">법인CEO 생애주기별 부동산&nbsp;플랜 <b>07</b></button>
-        <button class="tab" role="tab" id="tab-suc" aria-controls="panel-suc" aria-selected="false">부동산·가업 승계&nbsp;플랜 <b>05</b></button>
-        <button class="tab" role="tab" id="tab-fin" aria-controls="panel-fin" aria-selected="false">법인 재무·경영지원&nbsp;플랜 <b>06</b></button>
-      </div>
-
-      <div class="panel" id="panel-life" role="tabpanel" aria-labelledby="tab-life">
-        <p class="panel__note">법인CEO 생애주기별 부동산 Plan</p>
-        <div class="cards">
-          <div class="card card--link" data-href="/plan/office/" role="link" tabindex="0" aria-label="사옥/공장 만들기 플랜 상세 페이지"><span class="card__no">01</span><h3>사옥/공장 만들기 플랜</h3><p>건물·지식산업센터·공장·토지를 매입해 사옥으로 사용하며 자본이득까지 함께 영위합니다.</p><div class="card__act"><a class="card__more" href="/plan/office/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <div class="card card--link" data-href="/plan/family-corp/" role="link" tabindex="0" aria-label="가족법인 부동산 플랜 상세 페이지"><span class="card__no">02</span><h3>가족법인 부동산 플랜</h3><p>꼬마빌딩 건물주의 꿈을 자녀와 나눕니다. 시세차익은 자녀에게, 월세는 직접.</p><div class="card__act"><a class="card__more" href="/plan/family-corp/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <div class="card card--link" data-href="/plan/retirement/" role="link" tabindex="0" aria-label="CEO 은퇴 플랜 상세 페이지"><span class="card__no">03</span><h3>CEO 은퇴 플랜</h3><p>안전한 부동산 채권, 수익형 부동산으로 은퇴 후 노후소득을 설계합니다.</p><div class="card__act"><a class="card__more" href="/plan/retirement/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <div class="card card--link" data-href="/plan/home-for-kids/" role="link" tabindex="0" aria-label="CEO 자녀 보금자리 플랜 상세 페이지"><span class="card__no">04</span><h3>CEO 자녀 보금자리 플랜</h3><p>청약통장 없이도 서울에서 내 집 마련. 소규모재개발·재건축·저평가 아파트 전략.</p><div class="card__act"><a class="card__more" href="/plan/home-for-kids/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <div class="card card--link" data-href="/plan/tax/" role="link" tabindex="0" aria-label="개인소득세 절세 플랜 상세 페이지"><span class="card__no">05</span><h3>개인소득세 절세 플랜</h3><p>벤처투자 소득공제 구조로 투자구간별 공제율과 소득공제액을 함께 설계합니다.</p><div class="card__act"><a class="card__more" href="/plan/tax/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <div class="card card--link" data-href="/plan/asset/" role="link" tabindex="0" aria-label="부동산 자산운용 플랜 상세 페이지"><span class="card__no">06</span><h3>부동산 자산운용 플랜</h3><p>부동산·현금 두 축의 자산운용. 투자기간과 자산범위에 맞춘 실물·대체투자.</p><div class="card__act"><a class="card__more" href="/plan/asset/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <a class="card card--cta" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" target="_blank" rel="noopener"><span class="card__no">07</span><h3>어떤 메뉴를 골라야 할지<br>모르겠다면</h3><p>지금 상황을 남겨 주시면 필요한 조합을 1:1로 설계해 드립니다.</p><span class="card__more"><i></i>상담 신청</span></a>
+      <div class="solgroup solgroup--life rv" id="panel-life">
+        <div class="solgroup__head">
+          <h3 class="solgroup__title">법인CEO 생애주기별 부동산 플랜</h3>
         </div>
-
+        <div class="solrow solrow--6">
+          <a class="solbtn" href="/plan/office/">사옥/공장 만들기 플랜</a>
+          <a class="solbtn" href="/plan/family-corp/">가족법인 부동산 플랜</a>
+          <a class="solbtn" href="/plan/retirement/">CEO 은퇴 플랜</a>
+          <a class="solbtn" href="/plan/home-for-kids/">CEO 자녀 보금자리 플랜</a>
+          <a class="solbtn" href="/plan/tax/">개인소득세 절세 플랜</a>
+          <a class="solbtn" href="/plan/asset/">부동산 자산운용 플랜</a>
+        </div>
       </div>
 
-      <div class="panel" id="panel-suc" role="tabpanel" aria-labelledby="tab-suc" hidden>
-        <p class="panel__note">부동산 승계 플랜 · 자녀 창업법인 · 가업상속공제·증여특례 · 상속·증여 신탁</p>
-        <div class="cards">
-          <div class="card card--link" data-href="/plan/in-kind/" role="link" tabindex="0" aria-label="부동산 승계 플랜 상세 페이지"><span class="card__no">01</span><h3>부동산 승계 플랜</h3><p>개인 부동산의 법인화·자녀법인 승계부터 법인 부동산의 개인화까지 양방향 구조를 설계합니다.</p><div class="card__act"><a class="card__more" href="/plan/in-kind/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <div class="card card--link" data-href="/plan/startup-succession/" role="link" tabindex="0" aria-label="자녀 창업법인으로 가업승계 상세 페이지"><span class="card__no">02</span><h3>자녀 창업법인으로<br>가업승계</h3><p>자녀 창업법인을 활용한 승계. 요건 진단부터 지분·경영권 이전까지 로드맵을 만듭니다.</p><div class="card__act"><a class="card__more" href="/plan/startup-succession/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <div class="card card--link" data-href="/plan/family-business/" role="link" tabindex="0" aria-label="가업상속공제 · 증여특례 상세 페이지"><span class="card__no">03</span><h3>가업상속공제<br>· 증여특례</h3><p>가업상속공제와 가업승계 증여특례 요건을 사전에 진단하고, 사후관리까지 설계합니다.</p><div class="card__act"><a class="card__more" href="/plan/family-business/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <div class="card card--link" data-href="/plan/trust/" role="link" tabindex="0" aria-label="상속 · 증여 신탁 상세 페이지"><span class="card__no">04</span><h3>상속 · 증여 신탁</h3><p>유언·신탁 등 법적 수단을 통한 승계 구조. 법무법인 서초 자산관리센터와 협업합니다.</p><div class="card__act"><a class="card__more" href="/plan/trust/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <a class="card card--cta" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" target="_blank" rel="noopener"><span class="card__no">05</span><h3>어떤 메뉴를 골라야 할지<br>모르겠다면</h3><p>지금 상황을 남겨 주시면 필요한 조합을 1:1로 설계해 드립니다.</p><span class="card__more"><i></i>상담 신청</span></a>
+      <div class="solgroup solgroup--suc rv" id="panel-suc">
+        <div class="solgroup__head">
+          <h3 class="solgroup__title">부동산·가업 승계 플랜</h3>
         </div>
-
+        <div class="solrow solrow--4">
+          <a class="solbtn" href="/plan/in-kind/">부동산 승계 플랜</a>
+          <a class="solbtn" href="/plan/startup-succession/">자녀 창업법인으로 가업승계</a>
+          <a class="solbtn" href="/plan/family-business/">가업상속공제 · 증여특례</a>
+          <a class="solbtn" href="/plan/trust/">상속 · 증여 신탁</a>
+        </div>
       </div>
 
-      <div class="panel" id="panel-fin" role="tabpanel" aria-labelledby="tab-fin" hidden>
-        <p class="panel__note">재무구조·세무·지배구조·M&amp;A까지, 법인의 재무와 구조를 정리합니다</p>
-        <div class="cards">
-          <div class="card card--link" data-href="/plan/credit/" role="link" tabindex="0" aria-label="재무구조·신용등급 개선 상세 페이지"><span class="card__no">01</span><h3>재무구조·신용등급 개선</h3><p>부채구조·가지급금·자본확충을 진단하고 신용등급 개선안을 설계합니다.</p><div class="card__act"><a class="card__more" href="/plan/credit/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <div class="card card--link" data-href="/plan/governance/" role="link" tabindex="0" aria-label="주주이익 환원 · 지배구조 상세 페이지"><span class="card__no">02</span><h3>주주이익 환원 · 지배구조</h3><p>잉여금의 절세 환원과 차명주식·지분 정리로 경영권을 함께 세웁니다.</p><div class="card__act"><a class="card__more" href="/plan/governance/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <div class="card card--wide card--feature card--link" data-href="/plan/incorporation/" role="link" tabindex="0" aria-label="개인사업자 법인전환 상세 페이지"><span class="card__no">03</span><h3>개인사업자 법인전환</h3><p>사업은 그대로 두고 자산·부채 이전과 세제까지 — 부동산을 가진 개인사업자가 법인 구조로 옮겨가는 핵심 플랜입니다.</p><div class="card__act"><a class="card__more" href="/plan/incorporation/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <div class="card card--link" data-href="/plan/welfare-fund/" role="link" tabindex="0" aria-label="사내근로복지기금 상세 페이지"><span class="card__no">04</span><h3>사내근로복지기금</h3><p>도입 요건과 출연 구조, 기금 운용(부동산 포함)까지 함께 설계합니다.</p><div class="card__act"><a class="card__more" href="/plan/welfare-fund/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <div class="card card--link" data-href="/plan/ma/" role="link" tabindex="0" aria-label="M&A·분할합병 · 법인설립 상세 페이지"><span class="card__no">05</span><h3>M&amp;A·분할합병 · 법인설립</h3><p>조직 재편과 회생 대응, 설립·창업자금·벤처인증까지 한 번에 설계합니다.</p><div class="card__act"><a class="card__more" href="/plan/ma/"><i></i>자세히</a><span class="card__sep" aria-hidden="true">·</span><a class="card__more card__apply" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">상담 신청</a></div></div>
-          <a class="card card--cta" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" target="_blank" rel="noopener"><span class="card__no">06</span><h3>어떤 메뉴를 골라야 할지<br>모르겠다면</h3><p>지금 상황을 남겨 주시면 필요한 조합을 1:1로 설계해 드립니다.</p><span class="card__more"><i></i>상담 신청</span></a>
+      <div class="solgroup solgroup--fin rv" id="panel-fin">
+        <div class="solgroup__head">
+          <h3 class="solgroup__title">법인 재무·경영지원 플랜</h3>
         </div>
+        <div class="solrow solrow--5">
+          <a class="solbtn" href="/plan/credit/">재무구조·신용등급 개선</a>
+          <a class="solbtn" href="/plan/governance/">주주이익 환원 · 지배구조</a>
+          <a class="solbtn" href="/plan/incorporation/">개인사업자 법인전환</a>
+          <a class="solbtn" href="/plan/welfare-fund/">사내근로복지기금</a>
+          <a class="solbtn" href="/plan/ma/">M&amp;A·분할합병 · 법인설립</a>
+        </div>
+      </div>
+
+      <div class="solcta rv">
+        <p>어떤 메뉴를 골라야 할지 모르겠다면, 지금 상황을 남겨 주세요. 필요한 조합을 1:1로 설계해 드립니다.</p>
+        <a class="btn btn--navy" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" target="_blank" rel="noopener">1:1 상담 신청 <span>→</span></a>
       </div>
     </div>
   </section>
@@ -1504,41 +1556,22 @@ h2 em{font-style:normal;color:var(--gold-d)}
     document.body.classList.toggle('is-locked', open);
   });
 
-  /* ---------- tabs ---------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  function activateTab(key){
-    tabs.forEach(function(t){
-      var on = t.id === 'tab-' + key;
-      t.setAttribute('aria-selected', on ? 'true':'false');
-      var p = document.getElementById('panel-' + t.id.slice(4));
-      if(p) p.hidden = !on;
-      if(on && t.parentElement && t.parentElement.scrollWidth > t.parentElement.clientWidth + 2){
-        var bar = t.parentElement;
-        bar.scrollTo({left: t.offsetLeft - bar.clientWidth/2 + t.clientWidth/2, behavior:'smooth'});
-      }
-    });
+  /* ---------- solutions: 3갈래 모두 펼침 (2026-11-30 탭 제거) ----------
+     탭이 없어졌으므로 내비의 '생애주기 플랜' 같은 항목은 해당 갈래 머리까지
+     스크롤해 주는 역할만 한다. */
+  function focusGroup(key){
+    var g = document.getElementById('panel-' + key);
+    if(!g) return;
+    var top = g.getBoundingClientRect().top + window.pageYOffset - headerOffset() - 14;
+    window.scrollTo({top: Math.max(0, Math.round(top)), behavior:'smooth'});
   }
-  tabs.forEach(function(t, i){
-    t.addEventListener('click', function(){ activateTab(t.id.slice(4)); });
-    t.addEventListener('keydown', function(e){
-      var n = null;
-      if(e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
-      else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
-      else if(e.key === 'Home') n = 0;
-      else if(e.key === 'End') n = tabs.length - 1;
-      if(n === null) return;
-      e.preventDefault();
-      tabs[n].focus();
-      activateTab(tabs[n].id.slice(4));
-    });
-  });
 
   /* ---------- data-goto (submenu / mobile) ---------- */
   document.querySelectorAll('[data-goto]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var target = document.getElementById(btn.getAttribute('data-goto'));
-      if(btn.dataset.tab) activateTab(btn.dataset.tab);
       if(mm.classList.contains('is-open')) closeMenu();
+      if(btn.dataset.tab){ focusGroup(btn.dataset.tab); return; }
+      var target = document.getElementById(btn.getAttribute('data-goto'));
       if(target){
         var top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset();
         window.scrollTo({top: Math.max(0, Math.round(top)), behavior:'smooth'});
