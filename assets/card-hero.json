@@ -1,37 +1,38 @@
 {
- "src": "/workspace/bellarich-site/assets/_src_ceo-charcoal.png",
+ "src": "/workspace/bellarich-site/assets/_src_ceo-badge-1130.jpg",
  "crop": [
   0,
-  60,
-  1086,
-  1448
+  0,
+  1080,
+  1090
  ],
  "crop_size": [
-  1086,
-  1388
+  1080,
+  1090
  ],
- "w_ratio": 0.66,
+ "w_ratio": 1.0,
  "canvas": [
-  1645,
-  1388
+  1080,
+  1090
  ],
  "pad": [
-  279,
-  280
+  0,
+  0
  ],
- "aspect": 1.185159,
- "edge_top": "#888688",
- "edge_mid": "#8a8788",
- "edge_bottom": "#7c7c7e",
- "edge_mid_l": "#858284",
- "edge_mid_r": "#8e8b8c",
- "page_top": "#888688",
- "page_mid": "#8a8788",
- "page_bot": "#7c7c7e",
- "stage_h_at_390": 329.1,
- "photo_w_at_390": 257.5,
- "side_pad_at_390": 66.1,
- "face_h_at_390": 109.5,
- "face_w_at_390": 104.3,
- "bytes": 129926
+ "aspect": 0.990826,
+ "badge": [
+  36,
+  822,
+  1044,
+  1091
+ ],
+ "edge_top": "#8f8d8e",
+ "edge_mid": "#7f7d7e",
+ "edge_mid_l": "#7f7d7e",
+ "edge_mid_r": "#8a898b",
+ "page_top": "#8f8d8e",
+ "page_mid": "#7f7d7e",
+ "page_bot": "#ffffff",
+ "stage_h_at_390": 393.6,
+ "bytes": 78262
 }
