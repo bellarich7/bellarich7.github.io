@@ -511,6 +511,9 @@ h2 em{font-style:normal;color:var(--gold-d)}
    탭 버튼을 없애고 3개 솔루션을 한 화면에 모두 펼친다. 각 갈래는 클릭되지 않는
    섹션 헤더(포인트 컬러 = 원래 탭 색 남색·앰버·세이지)와, 그 아래 자기 플랜 수만큼의
    제목-only 단추 한 줄로 이루어진다. 단추는 각 /plan/{slug}/ 상세로 그대로 링크한다. */
+/* 상품 단추 안내 한 줄 (2026-11-30 자영님 지시) — 첫 갈래 제목 바로 위, 작고 또렷하게 */
+.solnote{margin:0 0 15px;font-family:var(--sans);font-size:12.5px;line-height:1.5;
+  font-weight:500;letter-spacing:.015em;color:#5F564B}
 .solgroup{--sg:#14243F;--sg-h:#1F3557;margin:0 0 clamp(30px,3.4vw,42px)}
 .solgroup:last-of-type{margin-bottom:0}
 .solgroup--life{--sg:#14243F;--sg-h:#1F3557}
@@ -528,11 +531,11 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .solrow--5{--n:5}
 .solrow--4{--n:4}
 .solbtn{display:flex;align-items:center;justify-content:center;text-align:center;
-  min-height:58px;padding:10px 11px;border-radius:5px;background:var(--sg);
+  min-height:58px;padding:10px 8px;border-radius:5px;background:var(--sg);
   border:1px solid var(--sg);color:#FFFFFF;
   box-shadow:0 9px 18px -15px rgba(11,25,51,.6);
-  font-family:var(--sans);font-size:clamp(13px,1.02vw,14.5px);font-weight:600;
-  line-height:1.38;letter-spacing:-.012em;word-break:keep-all;text-wrap:balance;
+  font-family:var(--sans);font-size:clamp(13px,1.02vw,14.2px);font-weight:600;
+  line-height:1.38;letter-spacing:-.012em;word-break:keep-all;white-space:nowrap;
   transition:background .28s var(--ease),color .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease)}
 .solbtn:hover{background:var(--sg-h);border-color:var(--sg-h);color:#FFFFFF;transform:translateY(-2px);
   box-shadow:0 16px 26px -20px rgba(11,25,51,.75)}
@@ -546,12 +549,14 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .solcta .btn{flex:0 0 auto}
 @media(max-width:900px){
   .solgroup{margin-bottom:26px}
+  .solnote{font-size:12px;margin-bottom:12px}
   .solgroup__head{gap:10px;padding-bottom:9px}
   .solgroup__head::before{width:4px}
   .solgroup__head::after{width:54px;height:2.5px}
   .solgroup__title{font-size:17px;letter-spacing:-.01em}
   .solrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
-  .solbtn{min-height:48px;padding:9px 8px;font-size:13.2px;line-height:1.36}
+  /* 좁은 폰에서도 15개 단추 모두 한 줄 — 글자 폭에 맞춰 12~13.2px 사이로 살짝 줄인다 */
+  .solbtn{min-height:48px;padding:9px 5px;font-size:clamp(11.9px,3.28vw,13.2px);line-height:1.36}
   .solcta{margin-top:26px;padding:16px 18px;gap:13px}
   .solcta p{font-size:14px;line-height:1.6}
   .solcta .btn{width:100%;justify-content:center}
@@ -560,6 +565,17 @@ h2 em{font-style:normal;color:var(--gold-d)}
 @media(min-width:601px) and (max-width:900px){
   .solrow{grid-template-columns:repeat(3,minmax(0,1fr))}
   .solbtn{min-height:52px;font-size:13.5px}
+}
+/* 좁은 PC·가로 태블릿(901~1200px): 6개·5개를 한 줄에 넣으면 글자가 접히므로 3열로 (2026-11-30) */
+@media(min-width:901px) and (max-width:1200px){
+  .solrow--6{--n:3}
+}
+@media(min-width:901px) and (max-width:980px){
+  .solrow--5{--n:3}
+}
+/* 아주 좁은 폰(340px 이하)은 두 열에서 글자가 넘치므로 한 열로 */
+@media(max-width:340px){
+  .solrow{grid-template-columns:1fr}
 }
 .card::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--gold);transition:width .5s var(--ease)}
 .card:hover{transform:translateY(-4px);border-color:rgba(197,164,126,.55);box-shadow:0 26px 50px -32px rgba(11,25,51,.4)}
@@ -1380,6 +1396,8 @@ h2 em{font-style:normal;color:var(--gold-d)}
         <p class="lead">법인CEO의 생애주기를 따라가는 부동산 플랜, __SUC_NAME__, 그리고 법인 재무·경영지원 플랜. 세 갈래의 메뉴에서 지금 필요한 전략을 고르시면, 플랜 단추를 눌러 상세 내용을 확인하실 수 있습니다.</p>
       </div>
 
+      <p class="solnote">* 상품별 버튼을 눌러보세요</p>
+
       <div class="solgroup solgroup--life rv" id="panel-life">
         <div class="solgroup__head">
           <h3 class="solgroup__title">법인CEO 생애주기별 부동산 플랜</h3>
@@ -1400,7 +1418,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
         </div>
         <div class="solrow solrow--4">
           <a class="solbtn" href="/plan/in-kind/">부동산 승계 플랜</a>
-          <a class="solbtn" href="/plan/startup-succession/">자녀 창업법인으로 가업승계</a>
+          <a class="solbtn" href="/plan/startup-succession/">자녀창업법인으로</a>
           <a class="solbtn" href="/plan/family-business/">가업상속공제 · 증여특례</a>
           <a class="solbtn" href="/plan/trust/">상속 · 증여 신탁</a>
         </div>
@@ -1412,10 +1430,10 @@ h2 em{font-style:normal;color:var(--gold-d)}
         </div>
         <div class="solrow solrow--5">
           <a class="solbtn" href="/plan/credit/">재무구조·신용등급 개선</a>
-          <a class="solbtn" href="/plan/governance/">주주이익 환원 · 지배구조</a>
+          <a class="solbtn" href="/plan/governance/">주주이익 환원·지배구조</a>
           <a class="solbtn" href="/plan/incorporation/">개인사업자 법인전환</a>
           <a class="solbtn" href="/plan/welfare-fund/">사내근로복지기금</a>
-          <a class="solbtn" href="/plan/ma/">M&amp;A·분할합병 · 법인설립</a>
+          <a class="solbtn" href="/plan/ma/">M&amp;A·분할합병·법인설립</a>
         </div>
       </div>
 
