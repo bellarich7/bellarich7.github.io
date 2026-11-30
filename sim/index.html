@@ -12,12 +12,14 @@
 <meta property="og:url" content="https://bellarich.co.kr/sim/">
 <meta property="og:site_name" content="벨라리치(주)">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://bellarich.co.kr/og-image.png">
+<meta property="og:image" content="https://bellarich.co.kr/sim/assets/og-sim.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="내 소득세 절세금액 알아보기 — 벤처투자 소득공제 · 3년 만기 예상수익 계산">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="내 소득세 절세금액 알아보기 | 벨라리치(주)">
-<meta name="twitter:image" content="https://bellarich.co.kr/og-image.png">
+<meta name="twitter:image" content="https://bellarich.co.kr/sim/assets/og-sim.jpg">
+<meta name="twitter:image:alt" content="내 소득세 절세금액 알아보기 — 벤처투자 소득공제 · 3년 만기 예상수익 계산">
 <meta name="theme-color" content="#0B1933">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
@@ -85,11 +87,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
              radial-gradient(70% 100% at 94% 120%,rgba(197,164,126,.18) 0%,rgba(197,164,126,0) 62%)}
 .hero__in{position:relative;z-index:1;max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
 .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--gold);margin-bottom:14px}
+.hero__head{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(14px,2.4vw,30px)}
 .hero h1{font-size:clamp(27px,4.4vw,44px);color:#FBF8F2}
 .hero h1 em{font-style:normal;color:var(--gold)}
+/* 제목 줄 오른쪽 끝의 출자 신청하기 */
+.hero__cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:56px;padding:0 clamp(20px,2.4vw,28px);border-radius:12px;
+  background:var(--gold);color:var(--navy);font-size:clamp(14px,1.35vw,15.5px);font-weight:800;
+  letter-spacing:-.01em;white-space:nowrap;box-shadow:0 18px 34px -20px rgba(0,0,0,.85);
+  transition:background .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease)}
+.hero__cta span[aria-hidden]{font-size:.9em;line-height:1;transform:translateY(-1px)}
+.hero__cta:hover{background:var(--gold-l);transform:translateY(-1px);box-shadow:0 22px 38px -20px rgba(0,0,0,.9)}
+.hero__cta:active{transform:translateY(0)}
 .hero__sub{margin-top:15px;max-width:620px;font-size:clamp(14px,1.5vw,15.5px);line-height:1.8;color:rgba(246,243,237,.76)}
-/* 히어로 버튼 — 출자 신청하기 · 출자안내서 · 문서자료 3개를 한 줄(3열)에 같은 너비·같은 높이로 */
-.hero__acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:10px;margin-top:28px;max-width:620px}
+/* 히어로 버튼 — 출자안내서 · 문서자료 2개를 한 줄(2열)에 같은 너비·같은 높이로 */
+.hero__acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px;margin-top:22px;max-width:620px}
 .hero__btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;
   min-height:58px;padding:0 6px;border-radius:12px;
   font-size:clamp(11.5px,3.5vw,15.5px);font-weight:700;letter-spacing:-.02em;line-height:1.2;
@@ -322,7 +334,10 @@ body.is-modal{overflow:hidden}
   .panel{border-radius:14px}
   .rside{grid-template-columns:1fr}
   .cta{min-height:54px;font-size:15px;margin-top:20px}
-  .hero__acts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px;max-width:none}
+  .hero__head{gap:12px}
+  .hero h1{font-size:clamp(23px,6.4vw,27px)}
+  .hero__cta{min-height:46px;padding:0 14px;font-size:13px;border-radius:10px}
+  .hero__acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px;max-width:none}
   .hero__btn{min-height:54px;padding:0 4px}
   .apply__btn{width:100%;min-height:56px;padding:0 18px;font-size:15.5px}
   .doc-item{flex-wrap:wrap}
@@ -353,6 +368,8 @@ body.is-modal{overflow:hidden}
   .tcap{font-size:12px}
 }
 @media (max-width:340px){
+  .hero__head{flex-wrap:wrap}
+  .hero__cta{margin-left:auto;margin-top:12px}
   .hero__btn{padding:0 3px;letter-spacing:-.035em}
 }
 @media (prefers-reduced-motion:reduce){
@@ -379,10 +396,12 @@ body.is-modal{overflow:hidden}
   <section class="hero">
     <div class="hero__in">
       <p class="eyebrow">Private Investment Association</p>
-      <h1>내 소득세 절세금액 <em>알아보기</em></h1>
+      <div class="hero__head">
+        <h1>내 소득세 절세금액 <em>알아보기</em></h1>
+        <a class="hero__cta" href="https://docs.google.com/forms/d/e/1FAIpQLSezE4qpHJ0ZJ9ZmzuukV1n6DA_J_Av0RSHSQWCFDF63eHiFbQ/viewform" target="_blank" rel="noopener">출자 신청하기 <span aria-hidden="true">→</span></a>
+      </div>
       <p class="hero__sub">종합소득 과세표준과 조합 출자금액을 입력하면, 벤처투자 소득공제로 절세금액과 3년 후 추가 예상수익을 한 번에 계산합니다.</p>
       <div class="hero__acts">
-        <a class="hero__btn hero__btn--gold" href="https://docs.google.com/forms/d/e/1FAIpQLSezE4qpHJ0ZJ9ZmzuukV1n6DA_J_Av0RSHSQWCFDF63eHiFbQ/viewform" target="_blank" rel="noopener">출자 신청하기</a>
         <button class="hero__btn hero__btn--line" type="button" data-modal="guide">출자안내서 <span aria-hidden="true">▾</span></button>
         <button class="hero__btn hero__btn--line" type="button" data-modal="docs">문서자료 <span aria-hidden="true">▾</span></button>
       </div>
