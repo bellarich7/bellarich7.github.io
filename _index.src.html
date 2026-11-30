@@ -514,19 +514,19 @@ h2 em{font-style:normal;color:var(--gold-d)}
 /* 상품 단추 안내 한 줄 (2026-11-30 자영님 지시) — 첫 갈래 제목 바로 위, 작고 또렷하게 */
 .solnote{margin:0 0 15px;font-family:var(--sans);font-size:12.5px;line-height:1.5;
   font-weight:500;letter-spacing:.015em;color:#5F564B}
-/* 2026-11-30 저녁 자영님 지시 — 세 갈래를 전체적으로 환하게:
-   생애주기 = 로열 네이비 / 승계 = 밝은 주황 / 재무 = 네이버 그린.
+/* 2026-11-30 저녁 자영님 지시 — 세 갈래를 한 톤 차분하게:
+   생애주기 = 원래의 깊은 네이비(#14243F) / 승계 = 한 톤 눌러 준 주황 / 재무 = 한 톤 눌러 준 네이버 그린.
    단추는 위가 밝고 아래로 한 톤 깊어지는 그라데이션 + 흰 글씨 700 + 옅은 그림자로 또렷하게,
    갈래 제목·왼쪽 막대·밑줄은 그 갈래 단추 색에 맞춘다. */
-.solgroup{--sg-l:#25457E;--sg:#1E3A6E;--sg-d:#182F5A;--sg-h:#2C5292;--sg-ink:#1B3664;--sg-sh:30,58,110;
+.solgroup{--sg-l:#1B2F4D;--sg:#14243F;--sg-d:#0E1A30;--sg-h:#1F3557;--sg-ink:#14243F;--sg-sh:20,36,63;
   margin:0 0 clamp(30px,3.4vw,42px)}
 .solgroup:last-of-type{margin-bottom:0}
-/* 1. 법인CEO 생애주기 — 한 톤 환한 로열 네이비 */
-.solgroup--life{--sg-l:#25457E;--sg:#1E3A6E;--sg-d:#182F5A;--sg-h:#2C5292;--sg-ink:#1B3664;--sg-sh:30,58,110}
-/* 2. 부동산·가업 승계 — 밝은 주황 */
-.solgroup--suc{--sg-l:#F4811D;--sg:#E86F16;--sg-d:#D25F0B;--sg-h:#F79422;--sg-ink:#B3550D;--sg-sh:214,96,18}
-/* 3. 법인 재무·경영지원 — 네이버 그린 */
-.solgroup--fin{--sg-l:#08CC60;--sg:#03C75A;--sg-d:#02AB4C;--sg-h:#0AD468;--sg-ink:#017A39;--sg-sh:3,168,76}
+/* 1. 법인CEO 생애주기 — 원래의 깊은 네이비 (2026-11-30 저녁 복원) */
+.solgroup--life{--sg-l:#1B2F4D;--sg:#14243F;--sg-d:#0E1A30;--sg-h:#1F3557;--sg-ink:#14243F;--sg-sh:20,36,63}
+/* 2. 부동산·가업 승계 — 밝은 주황에서 한 톤 다운 */
+.solgroup--suc{--sg-l:#D26618;--sg:#CB5E13;--sg-d:#B2510D;--sg-h:#DC6C1E;--sg-ink:#A9510F;--sg-sh:203,94,19}
+/* 3. 법인 재무·경영지원 — 네이버 그린에서 한 톤 다운 */
+.solgroup--fin{--sg-l:#059B47;--sg:#049142;--sg-d:#037A37;--sg-h:#08B052;--sg-ink:#046B33;--sg-sh:4,145,66}
 .solgroup__head{display:flex;align-items:center;gap:13px;padding:0 0 11px;position:relative;
   border-bottom:1px solid rgba(var(--sg-sh),.22)}
 .solgroup__head::before{content:"";flex:0 0 auto;width:5px;height:clamp(21px,1.9vw,26px);border-radius:2px;background:var(--sg)}
