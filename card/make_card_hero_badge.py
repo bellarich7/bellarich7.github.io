@@ -5,8 +5,14 @@
 자영님 지시(2026-11-30 17:23): "전자명함 이미지 위 이미지로 수정"
   · 사진 안에 이미 이름·직함·회사·BellaRich 로고가 흰 배지로 들어 있으므로
     페이지가 따로 그리던 idbox(반투명 이름 상자)는 없앴다.
-  · 원본 비율 그대로, 크롭 없음. 배지 아래/옆의 연회색 배경만 흰색으로 이어 붙여서
-    배지 흰색이 아래 연락처 블록(흰색)과 끊김 없이 붙게 한다.
+  · 원본 비율 그대로, 크롭 없음.
+
+자영님 지시(2026-11-30 17:46): "사진 아래 흰색이 양 옆까지 꽉 차야지"
+  · 배지 위·옆에 남아 있던 회색 여백을 없앤다. 배지 윗변(y=822)부터 사진 맨 아래까지
+    x=0 ~ width 전 구간을 순수 흰색(#FFFFFF)으로 채운다. 둥근 모서리도 흰색에 묻혀
+    사각 흰 띠 하나로 보이고, 아래 연락처 블록(흰색)과 좌우 끝선까지 이음새가 없다.
+  · 이름·직함·회사·BellaRich 로고 글씨는 1px도 건드리지 않는다 — 배지 안에서
+    흰색보다 어두운 픽셀(글씨·로고)만 원본 그대로 남기고 나머지 배지 바탕만 흰색으로 올린다.
   · 페이지 배경색은 사진 가장자리에서 샘플한다(card-hero.json).
 
   python3 card/make_card_hero_badge.py
@@ -26,8 +32,11 @@ META = ROOT / 'assets' / 'card-hero.json'
 BADGE = (36, 822, 1044, 1091)   # left, top, right, bottom
 RADIUS = 40
 CUT_BOTTOM = 1090               # 배지 아래 1~3px 회색 테두리선은 자른다
-FEATHER = (860, 900)            # 이 구간에서 배지 밖 배경을 흰색으로 녹인다
-QUALITY = 92
+WHITE_FROM = 817                # 이 y부터 사진 맨 아래까지 양옆 끝까지 흰색 (배지 윗변 살짝 위)
+WHITE_RAMP = 3.0                # 윗변 3px만 부드럽게 (가로선이 톱니처럼 보이지 않게)
+EDGE_INSET = 8                  # 배지 테두리 그림자·안티에일리어싱은 글씨로 치지 않는다
+KEEP_D = (35.0, 75.0)           # 255-최소채널 = 흰색에서 벗어난 정도. 35 이하=배지 바탕, 75 이상=글씨·로고
+QUALITY = 93
 
 
 def hexc(rgb):
@@ -53,24 +62,33 @@ def main():
     arr = np.asarray(im.crop((0, 0, W, CUT_BOTTOM))).astype(np.float32)
     h, w, _ = arr.shape
 
-    mask = rounded_mask((w, h), (BADGE[0], BADGE[1], BADGE[2], BADGE[3]), RADIUS)
+    # 배지 안쪽(둥근 사각형) — 아래 모서리는 사진 밖으로 빼서 바닥은 각지게 둔다.
+    # 테두리에서 EDGE_INSET px 안쪽만 '글씨가 있을 수 있는 곳'으로 본다(테두리 그림자는 흰색으로).
+    e = EDGE_INSET
+    badge = rounded_mask((w, h), (BADGE[0] + e, BADGE[1] + e, BADGE[2] - e, h + RADIUS),
+                         RADIUS - e)
 
-    # 배지 밖 + 배지 아래 영역만 흰색으로 (사진이 살아 있는 위쪽 구간은 그대로)
-    f0, f1 = FEATHER
+    # 배지 안에서 '흰 바탕이 아닌 픽셀'만 남긴다: 글씨·로고는 그대로, 바탕은 흰색
+    # (밝기 대신 흰색에서 벗어난 정도를 쓴다 — 금색 로고는 밝아도 색이 있으므로 살아남는다)
+    dev = 255.0 - arr.min(axis=2)
+    ink = np.clip((dev - KEEP_D[0]) / (KEEP_D[1] - KEEP_D[0]), 0.0, 1.0)
+    ink = ink * ink * (3.0 - 2.0 * ink)              # smoothstep
+    keep = badge * ink
+
+    # 배지 윗변부터 아래로 갈수록 흰색을 꽉 채운다 (양옆 끝 = x 0 ~ w)
     ys = np.arange(h, dtype=np.float32)
-    ramp = np.clip((ys - f0) / float(f1 - f0), 0.0, 1.0) ** 1.5
-    alpha = (1.0 - mask) * ramp[:, None]
-    out = arr * (1.0 - alpha[..., None]) + 255.0 * alpha[..., None]
+    ramp = np.clip((ys - WHITE_FROM) / WHITE_RAMP, 0.0, 1.0)[:, None]
+    white = ramp * (1.0 - keep)                       # 흰색으로 덮는 정도
 
-    # 배지 아래 끝단(모서리 테두리·그림자)도 흰색으로 — 카드 아래 연락처 블록과 이음새 없이
-    # (글씨는 y=1044 에서 끝난다)
-    g = np.clip((ys - 1046.0) / 10.0, 0.0, 1.0)[:, None, None]
-    out = out * (1.0 - g) + 255.0 * g
-    out = np.clip(out, 0, 255).astype(np.uint8)
+    out = arr * (1.0 - white[..., None]) + 255.0 * white[..., None]
+    out = np.clip(out, 0, 255)
+    img = Image.fromarray(out.astype(np.uint8))
 
-    img = Image.fromarray(out)
+    # 마지막 1px까지 확실히 흰색 (밑단 회색 테두리·그림자 제거)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, h - 2, w - 1, h - 1], fill=(255, 255, 255))
 
-    # 페이지 배경색은 사진 가장자리에서 샘플 (위 / 중간 / 아래)
+    # 페이지 배경색은 사진 가장자리에서 샘플 (위 / 중간 — 배지 위 구간)
     a = np.asarray(img).astype(int)
     top = a[2:8, 2:8].reshape(-1, 3).mean(axis=0)
     mid = a[h // 2 - 3:h // 2 + 3, 2:8].reshape(-1, 3).mean(axis=0)
@@ -89,6 +107,7 @@ def main():
         'pad': [0, 0],
         'aspect': round(W / float(CUT_BOTTOM), 6),
         'badge': list(BADGE),
+        'white_from': WHITE_FROM,
         'edge_top': hexc(top),
         'edge_mid': hexc(mid),
         'edge_mid_l': hexc(l_mid),
@@ -101,7 +120,7 @@ def main():
     }
     META.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding='utf-8')
     print('wrote', OUT, bytes_out, 'bytes;', meta['canvas'], meta['aspect'],
-          '; page', meta['page_top'], meta['page_mid'], meta['page_bot'])
+          '; white_from', WHITE_FROM, '; page', meta['page_top'], meta['page_mid'], meta['page_bot'])
 
 
 if __name__ == '__main__':
