@@ -7,7 +7,8 @@
 
 결과: sim/assets/og-sim.jpg (1200×630, JPG q92)
 디자인: 딥네이비 + 골드, BellaRich 로고, '내 소득세 절세금액 알아보기',
-        '벤처투자 소득공제 · 3년 만기 예상수익 계산'
+        '벤처투자 소득공제 · 추가 예상수익 계산'
+        (2026-11-30 — 오른쪽 '3년 MATURITY' 원형 배지 삭제)
 """
 import base64
 import os
@@ -66,14 +67,7 @@ body{background:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometric
 .ring{position:absolute;right:-132px;top:96px;width:520px;height:520px;border-radius:50%%;
   border:1px solid rgba(197,164,126,.30)}
 .ring::after{content:"";position:absolute;inset:44px;border-radius:50%%;border:1px solid rgba(197,164,126,.16)}
-.coin{position:absolute;right:64px;bottom:56px;width:238px;height:238px;border-radius:50%%;
-  background:radial-gradient(circle at 34%% 28%%,rgba(228,201,164,.22) 0%%,rgba(197,164,126,.07) 46%%,rgba(197,164,126,0) 70%%);
-  border:1px solid rgba(197,164,126,.34);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:2px}
-.coin b{font-family:'SerifKR',serif;font-size:62px;font-weight:700;color:%(gold_l)s;line-height:1;
-  letter-spacing:-.02em}
-.coin span{font-size:14px;font-weight:600;letter-spacing:.22em;color:rgba(228,201,164,.82)}
-.copy{position:absolute;left:84px;top:62px;width:720px;z-index:3}
+.copy{position:absolute;left:84px;top:62px;width:760px;z-index:3}
 .logo-row{display:flex;align-items:center;gap:18px;margin-bottom:44px}
 .logo-row .br-logo{height:42px;display:block;overflow:visible}
 .logo-row .rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(197,164,126,.55),rgba(197,164,126,0))}
@@ -92,7 +86,6 @@ h1 em{font-style:normal;color:%(gold_l)s}
 <div class="canvas">
   <div class="deep"></div><div class="grid"></div>
   <div class="ring"></div>
-  <div class="coin"><b>3년</b><span>MATURITY</span></div>
   <div class="copy">
     <div class="logo-row">
       <svg class="br-logo" viewBox="0 0 237.33 62.74"><defs>%(logo)s</defs><use href="#brLogo"/></svg>
@@ -100,7 +93,7 @@ h1 em{font-style:normal;color:%(gold_l)s}
     </div>
     <p class="eyebrow">Private Investment Association · 3호</p>
     <h1>내 소득세 절세금액<br><em>알아보기</em></h1>
-    <p class="sub">벤처투자 소득공제<i>·</i>3년 만기 예상수익 계산</p>
+    <p class="sub">벤처투자 소득공제<i>·</i>추가 예상수익 계산</p>
   </div>
   <p class="foot">bellarich.co.kr/sim<span>벨라리치(주)</span></p>
   <div class="hair"></div>
