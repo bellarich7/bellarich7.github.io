@@ -88,20 +88,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero h1{font-size:clamp(27px,4.4vw,44px);color:#FBF8F2}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero__sub{margin-top:15px;max-width:620px;font-size:clamp(14px,1.5vw,15.5px);line-height:1.8;color:rgba(246,243,237,.76)}
-/* 히어로 버튼 3개 — 출자안내서 + 문서자료 + 출자 신청 */
-.hero__acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
-.hero__cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;
+/* 히어로 버튼 — 첫째 줄: 출자 신청(두 버튼 합친 폭) / 둘째 줄: 출자안내서 + 문서자료(1:1 같은 크기) */
+.hero__acts{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:10px;margin-top:28px;max-width:620px}
+.hero__cta{grid-column:1 / -1;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:62px;
   padding:0 26px;border-radius:12px;background:var(--gold);color:var(--navy);
-  font-size:15.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+  font-size:16.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
   box-shadow:0 18px 34px -20px rgba(0,0,0,.85);
   transition:background .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease)}
 .hero__cta i{font-style:normal;font-size:17px;line-height:1;transform:translateY(-1px)}
 .hero__cta:hover{background:var(--gold-l);transform:translateY(-1px);box-shadow:0 22px 38px -20px rgba(0,0,0,.9)}
 .hero__cta:active{transform:translateY(0)}
-.hero__ghost{display:inline-flex;align-items:center;justify-content:center;min-height:56px;
-  padding:0 20px;border-radius:12px;border:1px solid rgba(217,193,160,.58);
-  background:rgba(255,255,255,.045);color:#F3EEE5;font-size:14.5px;font-weight:600;
-  letter-spacing:-.01em;line-height:1.25;text-align:center;
+.hero__ghost{display:inline-flex;align-items:center;justify-content:center;min-height:54px;
+  padding:0 12px;border-radius:12px;border:1px solid rgba(217,193,160,.58);
+  background:rgba(255,255,255,.045);color:#F3EEE5;font-size:14px;font-weight:600;
+  letter-spacing:-.02em;line-height:1.25;text-align:center;white-space:nowrap;
   transition:background .28s var(--ease),border-color .28s var(--ease),color .28s var(--ease)}
 .hero__ghost span[aria-hidden]{font-size:12px;color:var(--gold-l);margin-left:6px}
 .hero__ghost:hover{background:rgba(197,164,126,.18);border-color:var(--gold);color:#fff}
@@ -235,7 +235,7 @@ table.t tr.is-cur td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 .apply__btn:active{transform:translateY(0)}
 .apply__note{margin-top:9px;font-size:11.5px;color:#334155;font-weight:500}
 
-/* ---------- 자료실 모달 (출자안내서 · PPT) ---------- */
+/* ---------- 자료실 모달 (출자안내서 · 문서자료) ---------- */
 .modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
   padding:clamp(10px,3vw,28px)}
 .modal[hidden]{display:none}
@@ -303,9 +303,10 @@ body.is-modal{overflow:hidden}
   .panel{border-radius:14px}
   .rside{grid-template-columns:1fr}
   .cta{min-height:54px;font-size:15px;margin-top:20px}
-  .hero__acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
-  .hero__cta{grid-column:1 / -1;min-height:54px;padding:0 20px;font-size:15px}
-  .hero__ghost{min-height:54px;padding:6px 8px;font-size:12.8px;line-height:1.35}
+  .hero__acts{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px;max-width:none}
+  .hero__cta{min-height:58px;padding:0 16px;font-size:16px}
+  .hero__ghost{min-height:52px;padding:0 8px;font-size:13px;letter-spacing:-.02em;line-height:1.2}
+  .hero__ghost span[aria-hidden]{font-size:10px;margin-left:4px}
   .apply__btn{width:100%;min-height:56px;padding:0 18px;font-size:15.5px}
   .doc-item{flex-wrap:wrap}
   .doc-item__badge{margin-left:0}
@@ -325,9 +326,15 @@ body.is-modal{overflow:hidden}
   .footer__right{text-align:left}
 }
 @media (max-width:390px){
+  .hero__ghost{font-size:12.4px;letter-spacing:-.025em;padding:0 6px}
+  .hero__ghost span[aria-hidden]{font-size:9.5px;margin-left:3px}
   table.t td{font-size:11.5px}
   table.t th{font-size:10px}
   .tcap{font-size:12px}
+}
+@media (max-width:340px){
+  .hero__ghost{font-size:11.4px;letter-spacing:-.03em;padding:0 4px}
+  .hero__ghost span[aria-hidden]{font-size:9px;margin-left:2px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -356,9 +363,9 @@ __SPRITE__
       <h1>개인투자조합 3년 만기 <em>시뮬레이션</em></h1>
       <p class="hero__sub">종합소득 과세표준과 조합 출자금액을 입력하면, 벤처투자 소득공제로 돌아오는 세금 환급과 3년 후 예상 수익을 한 번에 계산합니다.</p>
       <div class="hero__acts">
+        <a class="hero__cta" href="https://docs.google.com/forms/d/e/1FAIpQLSezE4qpHJ0ZJ9ZmzuukV1n6DA_J_Av0RSHSQWCFDF63eHiFbQ/viewform" target="_blank" rel="noopener">출자 신청하기 <i aria-hidden="true">→</i></a>
         <button class="hero__ghost" type="button" data-modal="guide">현재 모집 중인 출자안내서 <span aria-hidden="true">▾</span></button>
         <button class="hero__ghost" type="button" data-modal="docs">문서자료 <span aria-hidden="true">▾</span></button>
-        <a class="hero__cta" href="https://docs.google.com/forms/d/e/1FAIpQLSezE4qpHJ0ZJ9ZmzuukV1n6DA_J_Av0RSHSQWCFDF63eHiFbQ/viewform" target="_blank" rel="noopener">출자 신청하기 <i aria-hidden="true">→</i></a>
       </div>
     </div>
   </section>
@@ -522,9 +529,7 @@ __TABLE_B__
      자료실 모달 — 4호·5호 모집 때 바꾸는 곳
      1) 출자안내서 이미지: sim/assets/guide-1.png · guide-2.png 두 파일만 교체
         (같은 파일명으로 덮어쓰면 페이지·버튼은 그대로 둬도 됩니다)
-     2) PPT/PDF 자료: 아래 #docDocs 의 01번(doc-sec) 안 a.doc-empty__link 에 파일 주소를 넣고
-        hidden 을 지우면 바로 그 파일을 열 수 있습니다.
-     3) 출자신청서류: 아래 #docDocs 의 02번(doc-sec) 안 a.doc-empty__link 에 파일 주소(PDF·HWP 등)를
+     2) 출자신청서류: 아래 #docDocs 의 01번(doc-sec) 안 a.doc-empty__link 에 파일 주소(PDF·HWP 등)를
         넣고 hidden 을 지우면 바로 그 서류를 내려받습니다.
      ============================================================ -->
 <div class="modal" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docModalTitle" hidden>
@@ -544,15 +549,7 @@ __TABLE_B__
       </section>
       <section id="docDocs" hidden>
         <div class="doc-sec">
-          <div class="doc-sec__h"><span class="doc-sec__n">01</span><h3>관련 PPT 자료</h3></div>
-          <div class="doc-empty">
-            <p class="doc-empty__t">PPT · PDF 상세 자료 준비 중</p>
-            <p>현재 모집 중인 조합의 PPT/PDF 상세 자료가 등록되면<br>이곳에서 바로 확인·다운로드하실 수 있습니다.</p>
-            <a class="doc-empty__link" href="" hidden download>PPT · PDF 자료 내려받기</a>
-          </div>
-        </div>
-        <div class="doc-sec">
-          <div class="doc-sec__h"><span class="doc-sec__n">02</span><h3>출자신청서류 다운로드</h3></div>
+          <div class="doc-sec__h"><span class="doc-sec__n">01</span><h3>출자신청서류 다운로드</h3></div>
           <div class="doc-empty">
             <p class="doc-empty__t">출자신청서류 양식 준비 중</p>
             <p>출자신청서·개인정보 동의서 등 신청서류 양식이 등록되면<br>이곳에서 바로 내려받으실 수 있습니다.</p>
@@ -560,7 +557,7 @@ __TABLE_B__
           </div>
         </div>
         <div class="doc-sec">
-          <div class="doc-sec__h"><span class="doc-sec__n">03</span><h3>관련 참고서류 (예시)</h3></div>
+          <div class="doc-sec__h"><span class="doc-sec__n">02</span><h3>관련 참고서류 (예시)</h3></div>
           <ul class="doc-list">
             <!-- ▼ 예시 서류가 준비되면 각 항목의 span.doc-item__badge 를 지우고 a.doc-item__link 의
                  href 에 이미지·PDF 주소를 넣은 뒤 hidden 을 지우면 바로 열립니다 (이미지는 새 창으로 보기) ▼ -->
@@ -807,7 +804,7 @@ __TABLE_B__
   /* 계산 버튼이 없으므로 Enter로 폼이 제출되지 않게만 막습니다 */
   $('simForm').addEventListener('submit', function(e){ e.preventDefault(); });
 
-  /* ---------- 자료실 모달 (출자안내서 · PPT) ---------- */
+  /* ---------- 자료실 모달 (출자안내서 · 문서자료) ---------- */
   var DOC_VIEWS = {
     guide: { title: '현재 모집 중인 출자안내서', panel: 'docGuide' },
     docs:  { title: '문서자료',                 panel: 'docDocs'  }
