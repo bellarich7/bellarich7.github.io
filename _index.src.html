@@ -604,40 +604,63 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(16px,2.2vw,24px)}
 .chip{font-size:13px;letter-spacing:.02em;color:#0B1933;border:1px solid rgba(11,25,51,.28);padding:7px 14px;border-radius:999px;background:#fff;font-weight:600}
 
-/* 경력사항 — 세로 타임라인 + 헤더 배지형 (2026-11-30 시안 2 확정).
-   현직은 배지 안 순백 글씨와 진한 네이비·굵은 본문으로, 전직은 한 톤 옅게 두어
-   두 묶음의 대비가 한눈에 나게 한다. */
-.career.cv2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,62px);
-  margin-top:clamp(18px,2.2vw,28px);padding-top:clamp(18px,2.1vw,26px);border-top:1px solid var(--line)}
-.cv2__hd{display:flex;align-items:center;gap:12px;margin:0 0 clamp(13px,1.5vw,17px)}
-.cv2__badge{display:inline-flex;align-items:center;gap:10px;padding:12px 18px 12px 16px;
-  font-size:13px;letter-spacing:.2em;line-height:1;font-weight:700;text-transform:uppercase;
-  background:var(--navy);color:#fff;box-shadow:0 12px 24px -18px rgba(11,25,51,.9);white-space:nowrap}
-.cv2__badge--past{background:#fff;border:1px solid rgba(11,25,51,.26);color:#1D3152;box-shadow:none;
-  font-size:12px;font-weight:600}
-.cv2__badge i{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:0 0 auto}
-.cv2__badge--past i{background:var(--gold-d)}
-.cv2__line{flex:1 1 auto;height:1px;background:rgba(11,25,51,.14);min-width:10px}
-.cv2__num{font-family:var(--latin);font-size:19px;line-height:1;letter-spacing:.08em;
-  color:rgba(11,25,51,.32);flex:0 0 auto}
-.career.cv2 ul.cv2__list{position:relative;list-style:none;margin:0;padding:2px 0 0 26px}
-.cv2__list::before{content:"";position:absolute;left:5.5px;top:11px;bottom:15px;width:2.5px;background:#C5A47E}
-.cv2__list--past::before{background:rgba(11,25,51,.28)}
-.career.cv2 .cv2__list li{position:relative;padding:10px 0;font-size:16px;line-height:1.62;
-  color:#3A4351;font-style:normal;font-weight:400}
-.cv2__list li::before{content:"";position:absolute;left:-19px;top:calc(var(--lp,10px) + .81em);
-  width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%)}
-.cv2__list--cur li::before{width:14px;height:14px;background:var(--gold);box-shadow:0 0 0 3px #FAF8F5}
-.cv2__list--past li::before{background:#FAF8F5;width:10px;height:10px;
-  border:1.5px solid rgba(154,123,87,.62);box-shadow:0 0 0 3px #FAF8F5}
-.cv2__list li b{color:var(--gold-d);font-weight:600}
-/* 현 · Current — 전직 9줄보다 확연히 진하고 굵게 (2026-11-30 자영님 요청) */
-.career.cv2 .cv2__list--cur li{color:#0B1933;font-weight:600}
-.cv2__list--cur li b{color:#7A5B36;font-weight:700}
+/* 경력사항 — 1-B 대비 카드형 · 웜베이지 밴드 (2026-11-30 1-B 확정).
+   경력 블록만 웜베이지(#EDE7DC) 풀폭 밴드로 깔고, 그 위에 현직(네이비 카드 · 순백 글씨)과
+   전직(흰 카드 · 차분한 본문)을 나란히 올려 두 묶음의 대비가 한눈에 나게 한다. */
+/* 웜베이지 밴드는 100vw 로 화면 끝까지 나가므로, 스크롤바 폭(≈15px)만큼 넘치지 않도록
+   이 섹션에서 가로 방향만 잘라 둔다(세로는 그대로 — 카드 그림자·여백 영향 없음). */
+#about{overflow-x:clip}
+.career.cv1{display:grid;position:relative;isolation:isolate;
+  grid-template-columns:1fr 1fr;gap:clamp(14px,1.5vw,20px);align-items:start;
+  margin-top:clamp(26px,3vw,40px);padding:clamp(28px,3.2vw,46px) clamp(24px,3vw,48px);border-top:0}
+.career.cv1::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;
+  width:100vw;transform:translateX(-50%);
+  background:linear-gradient(160deg,#F2ECE2 0%,#EDE7DC 52%,#E6DED1 100%);
+  box-shadow:inset 0 1px 0 rgba(154,123,87,.30),inset 0 -1px 0 rgba(154,123,87,.22)}
+.cv1__card{position:relative;min-width:0;border:1px solid transparent;
+  padding:clamp(20px,2.1vw,28px) clamp(20px,2.1vw,30px) clamp(15px,1.7vw,22px)}
+.cv1__card--cur{background:linear-gradient(160deg,#1B3055 0%,#132445 58%,#101E38 100%);
+  border-color:rgba(197,164,126,.46);
+  box-shadow:0 26px 52px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(217,193,160,.22)}
+.cv1__card--cur::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;
+  background:linear-gradient(90deg,var(--gold) 0%,rgba(197,164,126,.28) 62%,rgba(197,164,126,0) 100%)}
+.cv1__card--past{background:#fff;border-color:rgba(11,25,51,.12);
+  box-shadow:0 18px 40px -32px rgba(11,25,51,.45)}
+.cv1__head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 0 clamp(12px,1.4vw,16px);padding-bottom:clamp(10px,1.2vw,14px);
+  border-bottom:1px solid rgba(11,25,51,.10)}
+.cv1__card--cur .cv1__head{border-bottom-color:rgba(197,164,126,.38)}
+.career.cv1 h4.cv1__kicker{margin:0;font-family:var(--sans);text-transform:uppercase;
+  font-size:13px;letter-spacing:.14em;line-height:1;font-weight:700;color:#FFFFFF}
+.career.cv1 .cv1__card--past h4.cv1__kicker{color:var(--gold-d);font-size:12.5px;letter-spacing:.16em}
+.cv1__count{font-family:var(--latin);font-size:clamp(21px,1.9vw,26px);line-height:.85;
+  letter-spacing:.02em;color:rgba(217,193,160,.95)}
+.cv1__card--past .cv1__count{color:rgba(11,25,51,.38)}
+.cv1__count em{font-style:normal;font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;
+  margin-left:7px;color:rgba(217,193,160,.62)}
+.cv1__card--past .cv1__count em{color:rgba(11,25,51,.42)}
+.cv1__card ul{list-style:none;margin:0;padding:0}
+.cv1__card li{position:relative;padding:7px 0 7px 15px;font-size:15.5px;line-height:1.6;
+  font-style:normal}
+/* 현직 5줄 — 네이비 카드 위 순백 · 600 · 16.5px (2026-11-30 자영님: 흰 글씨가 더 진하게) */
+.cv1__card--cur li{--lp:12px;padding:12px 0 12px 15px;font-size:16.5px;line-height:1.55;
+  color:#FFFFFF;font-weight:600;letter-spacing:-.006em}
+.cv1__card--cur li + li{border-top:1px solid rgba(197,164,126,.20)}
+.cv1__card--past li{color:#3A4351;font-size:15.2px;padding:6px 0 6px 15px;--lp:6px}
+.cv1__card li::before{content:"";position:absolute;left:0;top:calc(var(--lp,7px) + .8em);
+  width:7px;height:1px;transform:translateY(-50%)}
+.cv1__card--cur li::before{background:var(--gold-l)}
+.cv1__card--past li::before{background:rgba(154,123,87,.85)}
+.cv1__card--cur li b{color:#E8CFA8;font-weight:700}
+.cv1__card--past li b{color:var(--gold-d);font-weight:600}
 @media (max-width:900px){
-  .career.cv2{grid-template-columns:1fr;gap:26px;margin-top:16px;padding-top:14px}
-  .career.cv2 .cv2__list{padding-left:30px}
-  .cv2__badge{padding:10px 15px 10px 13px}
+  .career.cv1{grid-template-columns:1fr;gap:12px;margin-top:22px;padding:22px 14px}
+  .cv1__card{padding:17px 16px 14px}
+  .cv1__card--cur li{font-size:16px;line-height:1.5;padding:11px 0 11px 14px}
+  .cv1__card--past li{font-size:14.8px;line-height:1.5;padding:6px 0 6px 14px}
+  .career.cv1 h4.cv1__kicker{font-size:12.5px}
+  .cv1__card--past h4.cv1__kicker{font-size:12px}
+  .cv1__count{font-size:20px}
 }
 
 .books{display:grid;grid-template-columns:repeat(2,minmax(0,300px)) minmax(0,1fr);gap:clamp(22px,3.2vw,38px);margin-top:clamp(26px,3vw,40px);padding-top:clamp(20px,2.4vw,28px);border-top:1px solid var(--line);align-items:start}
@@ -1104,14 +1127,13 @@ h2 em{font-style:normal;color:var(--gold-d)}
         </div>
       </div>
 
-      <div class="career cv2 rv">
-        <div class="career__col career__col--cur">
-          <div class="cv2__hd">
-            <span class="cv2__badge"><i></i>현 · Current</span>
-            <span class="cv2__line"></span>
-            <span class="cv2__num">05</span>
+      <div class="career cv1 cv1--beige rv">
+        <div class="career__col career__col--cur cv1__card cv1__card--cur">
+          <div class="cv1__head">
+            <h4 class="cv1__kicker">현 · Current</h4>
+            <span class="cv1__count">05<em>items</em></span>
           </div>
-          <ul class="cv2__list cv2__list--cur">
+          <ul>
             <li><b>현)</b> 벨라리치(주) 대표</li>
             <li><b>현)</b> 법무법인 서초 자산관리 센터장</li>
             <li><b>현)</b> (사)한국 중소상공인진흥협회 부회장</li>
@@ -1119,13 +1141,12 @@ h2 em{font-style:normal;color:var(--gold-d)}
             <li><b>현)</b> 중기이코노미 기업지원단 법인컨설팅 전문위원</li>
           </ul>
         </div>
-        <div class="career__col career__col--past">
-          <div class="cv2__hd">
-            <span class="cv2__badge cv2__badge--past"><i></i>전 · Past</span>
-            <span class="cv2__line"></span>
-            <span class="cv2__num">09</span>
+        <div class="career__col career__col--past cv1__card cv1__card--past">
+          <div class="cv1__head">
+            <h4 class="cv1__kicker">전 · Past</h4>
+            <span class="cv1__count">09<em>items</em></span>
           </div>
-          <ul class="cv2__list cv2__list--past">
+          <ul>
             <li><b>전)</b> 한국재무설계 은퇴자 자산관리 전문위원</li>
             <li><b>전)</b> (주)이젠미래로 중개법인 대표</li>
             <li><b>전)</b> (주)랜드스타 부동산전문위원</li>
