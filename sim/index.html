@@ -12,14 +12,14 @@
 <meta property="og:url" content="https://bellarich.co.kr/sim/">
 <meta property="og:site_name" content="벨라리치(주)">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://bellarich.co.kr/sim/assets/og-sim.jpg">
+<meta property="og:image" content="https://bellarich.co.kr/sim/assets/og-sim.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="내 소득세 절세금액 알아보기 — 벤처투자 소득공제 · 3년 만기 예상수익 계산">
+<meta property="og:image:alt" content="내 소득세 절세금액 알아보기 — 벤처투자 소득공제 · 추가 예상수익 계산">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="내 소득세 절세금액 알아보기 | 벨라리치(주)">
-<meta name="twitter:image" content="https://bellarich.co.kr/sim/assets/og-sim.jpg">
-<meta name="twitter:image:alt" content="내 소득세 절세금액 알아보기 — 벤처투자 소득공제 · 3년 만기 예상수익 계산">
+<meta name="twitter:image" content="https://bellarich.co.kr/sim/assets/og-sim.jpg?v=2">
+<meta name="twitter:image:alt" content="내 소득세 절세금액 알아보기 — 벤처투자 소득공제 · 추가 예상수익 계산">
 <meta name="theme-color" content="#0B1933">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
@@ -146,7 +146,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cta i{font-style:normal;color:var(--gold);font-size:17px;line-height:1;transform:translateY(-1px)}
 .cta:hover{background:var(--navy-2);transform:translateY(-1px);box-shadow:0 20px 38px -20px rgba(11,25,51,.9)}
 .cta:active{transform:translateY(0)}
-.form__note{margin-top:14px;font-size:12px;line-height:1.7;color:#334155;font-weight:500;text-align:center}
 
 /* ---------- 결과 ---------- */
 .result{padding:clamp(32px,4.2vw,46px) 0 0;scroll-margin-top:calc(var(--head-h) + 14px)}
@@ -334,9 +333,11 @@ body.is-modal{overflow:hidden}
   .panel{border-radius:14px}
   .rside{grid-template-columns:1fr}
   .cta{min-height:54px;font-size:15px;margin-top:20px}
-  .hero__head{gap:12px}
+  /* 제목이 2줄이 되면 '출자 신청하기'를 마지막 줄('알아보기') 높이에 딱 맞춰 내려 붙인다 */
+  .hero__head{gap:10px;--h1-line:calc(1.3 * clamp(23px,6.4vw,27px))}
   .hero h1{font-size:clamp(23px,6.4vw,27px)}
-  .hero__cta{min-height:46px;padding:0 14px;font-size:13px;border-radius:10px}
+  .hero__cta{min-height:44px;padding:0 13px;font-size:12.5px;border-radius:10px;
+    margin-bottom:calc((var(--h1-line) - 44px) / 2)}
   .hero__acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px;max-width:none}
   .hero__btn{min-height:54px;padding:0 4px}
   .apply__btn{width:100%;min-height:56px;padding:0 18px;font-size:15.5px}
@@ -369,7 +370,7 @@ body.is-modal{overflow:hidden}
 }
 @media (max-width:340px){
   .hero__head{flex-wrap:wrap}
-  .hero__cta{margin-left:auto;margin-top:12px}
+  .hero__cta{margin-left:auto;margin-top:10px;margin-bottom:0}
   .hero__btn{padding:0 3px;letter-spacing:-.035em}
 }
 @media (prefers-reduced-motion:reduce){
@@ -400,7 +401,7 @@ body.is-modal{overflow:hidden}
         <h1>내 소득세 절세금액 <em>알아보기</em></h1>
         <a class="hero__cta" href="https://docs.google.com/forms/d/e/1FAIpQLSezE4qpHJ0ZJ9ZmzuukV1n6DA_J_Av0RSHSQWCFDF63eHiFbQ/viewform" target="_blank" rel="noopener">출자 신청하기 <span aria-hidden="true">→</span></a>
       </div>
-      <p class="hero__sub">종합소득 과세표준과 조합 출자금액을 입력하면, 벤처투자 소득공제로 절세금액과 3년 후 추가 예상수익을 한 번에 계산합니다.</p>
+      <p class="hero__sub">종합소득 과세표준과 조합 출자금액을 입력하면, 벤처투자 소득공제로 인한 내 절세금액과 3년 후 추가 예상수익을 한 번에 계산합니다.</p>
       <div class="hero__acts">
         <button class="hero__btn hero__btn--line" type="button" data-modal="guide">출자안내서 <span aria-hidden="true">▾</span></button>
         <button class="hero__btn hero__btn--line" type="button" data-modal="docs">문서자료 <span aria-hidden="true">▾</span></button>
@@ -440,7 +441,6 @@ body.is-modal{overflow:hidden}
             </div>
           </div>
 
-          <p class="form__note">소득공제는 벤처기업에 투자한 금액 기준이며, 한도는 해당 과세연도 종합소득금액의 50%입니다.</p>
         </form>
       </div>
     </div>
@@ -465,7 +465,6 @@ body.is-modal{overflow:hidden}
           <div class="brk">
             <p class="brk__t">구간별 소득공제</p>
             <div id="dedLines"></div>
-            <p class="rcard__sub" style="margin-top:7px">소득공제 한도 — 해당 과세연도 종합소득금액의 50%</p>
           </div>
 
           <div class="brk">
