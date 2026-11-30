@@ -266,6 +266,17 @@ table.t tr.is-cur td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
   min-height:50px;padding:0 24px;border-radius:11px;background:var(--navy);color:#fff;
   font-size:14.5px;font-weight:700}
 .doc-empty__link[hidden]{display:none}
+.doc-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.doc-item{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:15px clamp(14px,2.2vw,18px);border:1px solid rgba(11,25,51,.1);border-radius:10px;background:#fff}
+.doc-item__t{font-size:14.5px;font-weight:700;color:#0B1933;letter-spacing:-.01em}
+.doc-item__d{margin-top:4px;font-size:12px;color:#475569;line-height:1.6}
+.doc-item__badge{flex:0 0 auto;font-size:11.5px;font-weight:700;color:#7A5C3A;
+  background:#FBF4E7;border:1px solid rgba(154,123,87,.35);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.doc-item__link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:38px;
+  padding:0 16px;border-radius:9px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700}
+.doc-item__link[hidden]{display:none}
+.doc-list__note{margin-top:14px;font-size:11.5px;line-height:1.8;color:#475569}
 body.is-modal{overflow:hidden}
 
 /* ---------- 푸터 ---------- */
@@ -289,10 +300,12 @@ body.is-modal{overflow:hidden}
   .panel{border-radius:14px}
   .rside{grid-template-columns:1fr}
   .cta{min-height:54px;font-size:15px;margin-top:20px}
-  .hero__acts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:22px}
-  .hero__cta{min-height:52px;padding:0 20px;font-size:15px}
-  .hero__ghost{min-height:50px;padding:0 14px;font-size:13.5px}
+  .hero__acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+  .hero__cta{grid-column:1 / -1;min-height:54px;padding:0 20px;font-size:15px}
+  .hero__ghost{min-height:54px;padding:6px 8px;font-size:12.8px;line-height:1.35}
   .apply__btn{width:100%;min-height:56px;padding:0 18px;font-size:15.5px}
+  .doc-item{flex-wrap:wrap}
+  .doc-item__badge{margin-left:0}
   .eq{grid-template-columns:1fr auto;gap:1px 10px;padding:6px 0}
   .eq__l{grid-column:1/-1;font-size:11.5px;color:var(--muted)}
   .eq__f{text-align:left;font-size:12.5px}
@@ -348,6 +361,7 @@ __SPRITE__
         <button class="hero__ghost" type="button" data-modal="guide">현재 모집 중인 출자안내서 <span aria-hidden="true">▾</span></button>
         <button class="hero__ghost" type="button" data-modal="ppt">관련 PPT 자료 <span aria-hidden="true">▾</span></button>
         <button class="hero__ghost" type="button" data-modal="form">출자신청서류 다운로드 <span aria-hidden="true">▾</span></button>
+        <button class="hero__ghost" type="button" data-modal="ref">관련 참고서류 (예시) <span aria-hidden="true">▾</span></button>
         <a class="hero__cta" href="https://docs.google.com/forms/d/e/1FAIpQLSezE4qpHJ0ZJ9ZmzuukV1n6DA_J_Av0RSHSQWCFDF63eHiFbQ/viewform" target="_blank" rel="noopener">출자 신청하기 <i aria-hidden="true">→</i></a>
       </div>
     </div>
@@ -545,6 +559,37 @@ __TABLE_B__
           <p>출자신청서·개인정보 동의서 등 신청서류 양식이 등록되면<br>이곳에서 바로 내려받으실 수 있습니다.</p>
           <a class="doc-empty__link" href="" hidden download>출자신청서류 내려받기</a>
         </div>
+      </section>
+      <section id="docRef" hidden>
+        <ul class="doc-list">
+          <!-- ▼ 예시 서류가 준비되면 각 항목의 span.doc-item__badge 를 지우고 a.doc-item__link 의
+               href 에 이미지·PDF 주소를 넣은 뒤 hidden 을 지우면 바로 열립니다 (이미지는 새 창으로 보기) ▼ -->
+          <li class="doc-item">
+            <div>
+              <p class="doc-item__t">출자증서</p>
+              <p class="doc-item__d">조합 출자 사실과 지분을 확인하는 증서 예시</p>
+            </div>
+            <span class="doc-item__badge">예시 준비 중</span>
+            <a class="doc-item__link" href="" target="_blank" rel="noopener" hidden>보기</a>
+          </li>
+          <li class="doc-item">
+            <div>
+              <p class="doc-item__t">출자 등 소득공제신청서</p>
+              <p class="doc-item__d">벤처투자 소득공제를 신청할 때 쓰는 서식 예시</p>
+            </div>
+            <span class="doc-item__badge">예시 준비 중</span>
+            <a class="doc-item__link" href="" target="_blank" rel="noopener" hidden>보기</a>
+          </li>
+          <li class="doc-item">
+            <div>
+              <p class="doc-item__t">출자 또는 투자확인서</p>
+              <p class="doc-item__d">출자·투자 사실을 확인받는 확인서 예시</p>
+            </div>
+            <span class="doc-item__badge">예시 준비 중</span>
+            <a class="doc-item__link" href="" target="_blank" rel="noopener" hidden>보기</a>
+          </li>
+        </ul>
+        <p class="doc-list__note">위 서류는 이해를 돕기 위한 예시 양식이며, 실제 발급·제출 서식은 조합 운용 상황에 따라 달라질 수 있습니다.</p>
       </section>
     </div>
   </div>
@@ -765,7 +810,8 @@ __TABLE_B__
   var DOC_VIEWS = {
     guide: { title: '현재 모집 중인 출자안내서', panel: 'docGuide' },
     ppt:   { title: '관련 PPT 자료',              panel: 'docPpt'   },
-    form:  { title: '출자신청서류 다운로드',      panel: 'docForm'  }
+    form:  { title: '출자신청서류 다운로드',      panel: 'docForm'  },
+    ref:   { title: '관련 참고서류 (예시)',      panel: 'docRef'   }
   };
   var docModal = $('docModal'), docTitle = $('docModalTitle');
   var docLastFocus = null;
