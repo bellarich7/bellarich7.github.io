@@ -615,23 +615,45 @@ h2 em{font-style:normal;color:var(--gold-d)}
   .solgroup__head::after{width:54px;height:2.5px}
   .solgroup__title{font-size:17px;letter-spacing:-.01em}
   .solrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
-  /* 폰은 2026-12-01 이전 모습 그대로 — 납작한 네모·가운데 정렬 상품명 하나만 (자영님 지시)
-     안쪽 흰 윤곽선·구분선과 '자세히 | 상담 신청' 줄은 폰에서 숨긴다. */
-  .solbtn{min-height:48px;padding:9px 5px;border-radius:5px;flex-direction:row;
-    align-items:center;justify-content:center;text-align:center;
-    box-shadow:0 10px 20px -16px rgba(var(--sg-sh),.95),inset 0 1px 0 rgba(255,255,255,.26)}
-  /* 좁은 폰에서도 15개 단추 모두 한 줄 — 예전과 같은 11.9~13.2px */
-  .solbtn__t{font-size:clamp(11.9px,3.28vw,13.2px);font-weight:700;line-height:1.36;letter-spacing:-.01em}
-  .solbtn__more{display:none}
-  .solcta{margin-top:26px;padding:16px 18px;gap:13px}
-  .solcta p{font-size:14px;line-height:1.6}
-  .solcta .btn{width:100%;justify-content:center}
+  /* 2026-12-02 자영님 확정(2번 시안) — 폰도 PC 1안과 같은 '네모 카드' 모양으로 (2열).
+     위에 상품명, 아래 오른쪽에 '자세히 | 상담 신청'(가로 구분선 없음), 안쪽 흰 윤곽선으로 입체감.
+     · 1번 갈래(네이비 6) 2열×3줄 · 2번 갈래(골드 4) 2열×2줄 · 3번 갈래(아이보리 6, 6번째 = 1:1 상담 칸) */
+  .solbtn{min-height:118px;padding:13px 12px 11px;border-radius:6px;
+    flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;
+    box-shadow:0 10px 18px -16px rgba(var(--sg-sh),.80),
+      inset 0 1px 0 rgba(255,255,255,.48),inset 0 0 0 1px rgba(255,255,255,.20)}
+  .solbtn__t{font-size:15px;font-weight:800;line-height:1.34;letter-spacing:-.025em;
+    white-space:normal;word-break:keep-all;text-wrap:balance}
+  .solbtn__more{display:flex;align-items:center;justify-content:flex-end;gap:6px;width:100%;
+    margin-top:auto;padding-top:8px;border-top:0 none;
+    font-size:12.5px;font-weight:600;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+  .solbtn__more span{text-decoration-thickness:1px;text-underline-offset:3px}
+  .solbtn__more i{height:9px}
+  /* 1번 갈래(네이비) — 흰 글씨라 안쪽 윤곽선을 조금 더 또렷하게 */
+  .solgroup--life .solbtn{box-shadow:0 10px 18px -16px rgba(20,36,63,.85),
+    inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.20)}
+  /* 3번 갈래(아이보리) — 밝은 카드라 그림자만 가볍게 */
+  .solgroup--fin .solbtn{box-shadow:0 10px 18px -16px rgba(20,36,63,.28),inset 0 1px 0 #FFFFFF}
+  /* 6번째 상담 칸 — 앞 5개와 똑같은 아이보리 카드, '1:1 상담 신청 →'만 작은 남색 알약 */
+  .solbtn--cta{display:flex}
+  .solbtn--cta .solbtn__t{font-size:13px;line-height:1.4;letter-spacing:-.02em;color:#14243F}
+  .solbtn--cta .solbtn__more{color:#14243F;justify-content:flex-end;gap:0}
+  .solbtn--cta .solbtn__more span{display:inline-block;background:#14243F;color:#FCF9F3;
+    padding:5px 10px 6px;border-radius:3px;text-decoration:none;font-weight:700;
+    font-size:11px;letter-spacing:.01em;line-height:1.1}
+  .solbtn--cta:hover .solbtn__more span,
+  .solbtn--cta:active .solbtn__more span{background:#0B1933;color:#FFFFFF}
+  /* 같은 안내가 6번째 칸으로 들어왔으므로 폰에서도 아래 띠 배너는 숨긴다 */
+  .solcta{display:none}
 }
-/* 태블릿 폭(601~900px): 단추 두 개가 너무 넓어지지 않게 3열로 */
+/* 태블릿 폭(601~900px): 카드가 너무 넓어지지 않게 3열 + 조금 큰 카드 */
 @media(min-width:601px) and (max-width:900px){
-  .solrow{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .solbtn{min-height:52px}
-  .solbtn__t{font-size:13.5px}
+  .solrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .solbtn{min-height:132px;padding:16px 14px 13px;border-radius:7px}
+  .solbtn__t{font-size:15.5px}
+  .solbtn__more{font-size:13px;gap:7px}
+  .solbtn--cta .solbtn__t{font-size:14.5px}
+  .solbtn--cta .solbtn__more span{font-size:12px;padding:6px 12px 7px}
 }
 /* 좁은 PC·가로 태블릿(901~1200px): 6개·5개를 한 줄에 넣으면 글자가 접히므로 3열로 (2026-11-30) */
 @media(min-width:901px) and (max-width:1200px){
@@ -678,8 +700,9 @@ h2 em{font-style:normal;color:var(--gold-d)}
 @media(min-width:1201px) and (max-width:1299px){
   .solbtn__t{font-size:24px}
 }
-/* 태블릿·폰(≤1200px)은 모양 그대로 — 그림자만 납작한 단추에 맞춰 가볍게 */
-@media(max-width:1200px){
+/* 태블릿(901~1200px)은 납작한 단추 모양 그대로 — 그림자만 단추에 맞춰 가볍게.
+   폰(≤900px)은 2026-12-02부터 카드 모양이라 위 @media(max-width:900px)의 카드 그림자를 그대로 쓴다. */
+@media(min-width:901px) and (max-width:1200px){
   .solgroup--suc .solbtn{box-shadow:0 10px 20px -16px rgba(74,46,27,.55),inset 0 1px 0 rgba(255,255,255,.62),
     inset 0 0 0 1px rgba(255,252,244,.30)}
   .solgroup--fin .solbtn{box-shadow:0 10px 20px -16px rgba(20,36,63,.28),inset 0 1px 0 #FFFFFF}
@@ -1551,11 +1574,11 @@ h2 em{font-style:normal;color:var(--gold-d)}
             <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
           </a>
           <a class="solbtn" href="/plan/family-business/">
-            <span class="solbtn__t">가업상속공제 · 증여특례</span>
+            <span class="solbtn__t">가업상속공제&#8288;· 증여특례</span>
             <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
           </a>
           <a class="solbtn" href="/plan/trust/">
-            <span class="solbtn__t">상속 · 증여 신탁</span>
+            <span class="solbtn__t">상속&#8288;· 증여 신탁</span>
             <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
           </a>
         </div>
@@ -1571,7 +1594,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
             <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
           </a>
           <a class="solbtn" href="/plan/governance/">
-            <span class="solbtn__t">주주이익 환원·지배구조</span>
+            <span class="solbtn__t">주주이익 환원&#8288;·지배구조</span>
             <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
           </a>
           <a class="solbtn" href="/plan/incorporation/">
@@ -1583,7 +1606,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
             <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
           </a>
           <a class="solbtn" href="/plan/ma/">
-            <span class="solbtn__t">M&amp;A·분할합병·법인설립</span>
+            <span class="solbtn__t">M&amp;A·분할합병&#8288;·법인설립</span>
             <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
           </a>
           <a class="solbtn solbtn--cta" href="#contact">
