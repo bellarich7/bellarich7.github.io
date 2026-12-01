@@ -421,7 +421,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
 }
 
 /* ---------- marquee band ---------- */
-.band{background:var(--navy-2);color:rgba(255,255,255,.5);border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden}
+.band{background:var(--navy-2);color:#FFFFFF;font-weight:600;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden}
 .band__track{display:flex;gap:0;white-space:nowrap;animation:slide 42s linear infinite;width:max-content}
 .band__track span{display:inline-flex;align-items:center;gap:26px;padding:16px 26px;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase}
 .band__track span::after{content:"◆";font-size:7px;color:var(--gold);opacity:.8}
@@ -429,22 +429,16 @@ h2 em{font-style:normal;color:var(--gold-d)}
 
 /* ---------- philosophy ---------- */
 .philo__grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(36px,6vw,88px);align-items:center}
-.venn{display:flex;flex-direction:column;align-items:center;gap:clamp(22px,3vw,32px);width:min(480px,100%);margin:0 auto}
-.venn__stage{position:relative;width:100%;aspect-ratio:1/.86}
-.venn__c{position:absolute;width:58%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(11,25,51,.55);background:rgba(197,164,126,.22)}
-.venn__c--top{left:21%;top:0}
-.venn__c--left{left:0;bottom:0}
-.venn__c--right{right:0;bottom:0}
-.venn__c--left,.venn__c--right{border-color:rgba(11,25,51,.55);background:rgba(197,164,126,.22)}
-.venn__core{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:20%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 50% 45%,rgba(168,132,84,.95),rgba(197,164,126,.62) 55%,rgba(197,164,126,.18) 74%,rgba(197,164,126,0) 84%);
-  box-shadow:0 0 0 1px rgba(168,132,84,.35)}
-.venn__label{position:absolute;font-size:21px;line-height:1.45;letter-spacing:-.01em;color:#0B1933;text-align:center;font-weight:700}
-.venn__label small{display:block;font-size:14px;letter-spacing:.14em;color:#8A6A3E;margin-top:3px;font-weight:700}
-.venn__label--top{left:50%;top:11%;transform:translateX(-50%)}
-.venn__label--left{left:20%;bottom:15%;transform:translateX(-50%)}
-.venn__label--right{left:80%;bottom:15%;transform:translateX(-50%)}
-.venn__arrow{position:absolute;left:50%;top:69%;transform:translateX(-50%);color:var(--gold-d);font-size:12px}
+.venn{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.1vw,26px);width:min(500px,100%);margin:0 auto}
+/* 2026-11-30: 철학 섹션 벤다이어그램을 1분 진단지(/check/)에 들어 있던 도판으로 교체.
+   CFP 로고 · 가는 선 원 세 개 · 교집합을 관통해 아래로 내려가는 긴 화살표 구성은 그대로 두고,
+   선 색만 홈페이지 남색(--ink) 한 톤으로 맞춰 인라인 SVG로 그린다(어떤 폭에서도 또렷하게). */
+.venn__stage{width:100%}
+.venn__svg{display:block;width:100%;height:auto}
+.venn__svg .venn__ring{fill:none;stroke:#0B1933;stroke-opacity:.62;stroke-width:2.6}
+.venn__svg text{font-family:var(--sans);font-weight:700;fill:#0B1933;text-anchor:middle;letter-spacing:-.02em}
+.venn__svg .venn__shaft{stroke:#0B1933;stroke-width:6}
+.venn__svg .venn__head{fill:#0B1933}
 .venn__out{width:100%;text-align:center;
   font-family:var(--serif);font-size:clamp(18px,1.95vw,25px);line-height:1.68;color:#1B2537;font-weight:600}
 .venn__out b{display:block;font-weight:700;color:#0B1933;font-size:1.06em;letter-spacing:.02em;margin-bottom:4px}
@@ -515,6 +509,88 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .panel .card{padding:26px 24px;min-height:240px}
 .panel .card h3{font-size:clamp(18px,1.55vw,20px);font-weight:600}
 .panel .card p{font-size:14.5px;line-height:1.82;font-weight:500}
+
+/* ---------- 솔루션 3갈래 — 접지 않고 모두 펼침 + 제목 단추 한 줄 (2026-11-30 자영님 지시) ----------
+   탭 버튼을 없애고 3개 솔루션을 한 화면에 모두 펼친다. 각 갈래는 클릭되지 않는
+   섹션 헤더(포인트 컬러 = 원래 탭 색 남색·앰버·세이지)와, 그 아래 자기 플랜 수만큼의
+   제목-only 단추 한 줄로 이루어진다. 단추는 각 /plan/{slug}/ 상세로 그대로 링크한다. */
+/* 상품 단추 안내 한 줄 (2026-11-30 자영님 지시) — 첫 갈래 제목 바로 위, 작고 또렷하게 */
+.solnote{margin:0 0 15px;font-family:var(--sans);font-size:12.5px;line-height:1.5;
+  font-weight:500;letter-spacing:.015em;color:#5F564B}
+/* 2026-11-30 저녁 자영님 지시 — 세 갈래를 한 톤 차분하게:
+   생애주기 = 원래의 깊은 네이비(#14243F) / 승계 = 한 톤 눌러 준 주황 / 재무 = 한 톤 눌러 준 네이버 그린.
+   단추는 위가 밝고 아래로 한 톤 깊어지는 그라데이션 + 흰 글씨 700 + 옅은 그림자로 또렷하게,
+   갈래 제목·왼쪽 막대·밑줄은 그 갈래 단추 색에 맞춘다. */
+.solgroup{--sg-l:#1B2F4D;--sg:#14243F;--sg-d:#0E1A30;--sg-h:#1F3557;--sg-ink:#14243F;--sg-sh:20,36,63;
+  margin:0 0 clamp(30px,3.4vw,42px)}
+.solgroup:last-of-type{margin-bottom:0}
+/* 1. 법인CEO 생애주기 — 원래의 깊은 네이비 (2026-11-30 저녁 복원) */
+.solgroup--life{--sg-l:#1B2F4D;--sg:#14243F;--sg-d:#0E1A30;--sg-h:#1F3557;--sg-ink:#14243F;--sg-sh:20,36,63}
+/* 2. 부동산·가업 승계 — 밝은 주황에서 한 톤 다운 */
+.solgroup--suc{--sg-l:#D26618;--sg:#CB5E13;--sg-d:#B2510D;--sg-h:#DC6C1E;--sg-ink:#A9510F;--sg-sh:203,94,19}
+/* 3. 법인 재무·경영지원 — 네이버 그린에서 한 톤 다운 */
+.solgroup--fin{--sg-l:#059B47;--sg:#049142;--sg-d:#037A37;--sg-h:#08B052;--sg-ink:#046B33;--sg-sh:4,145,66}
+.solgroup__head{display:flex;align-items:center;gap:13px;padding:0 0 11px;position:relative;
+  border-bottom:1px solid rgba(var(--sg-sh),.22)}
+.solgroup__head::before{content:"";flex:0 0 auto;width:5px;height:clamp(21px,1.9vw,26px);border-radius:2px;background:var(--sg)}
+.solgroup__head::after{content:"";position:absolute;left:0;bottom:-1px;width:74px;height:3px;border-radius:2px;background:var(--sg)}
+.solgroup__title{flex:1;margin:0;font-family:var(--serif);font-weight:600;
+  font-size:clamp(19px,1.72vw,23px);line-height:1.4;letter-spacing:-.015em;color:var(--sg-ink);word-break:keep-all}
+.solrow{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));
+  gap:clamp(7px,.85vw,11px);margin-top:14px}
+.solrow--6{--n:6}
+.solrow--5{--n:5}
+.solrow--4{--n:4}
+.solbtn{display:flex;align-items:center;justify-content:center;text-align:center;
+  min-height:58px;padding:10px 8px;border-radius:5px;
+  background:linear-gradient(180deg,var(--sg-l) 0%,var(--sg) 56%,var(--sg-d) 100%);
+  border:1px solid var(--sg-d);color:#FFFFFF;
+  box-shadow:0 10px 20px -16px rgba(var(--sg-sh),.95),inset 0 1px 0 rgba(255,255,255,.26);
+  text-shadow:0 1px 2px rgba(0,0,0,.28),0 0 1px rgba(0,0,0,.22);
+  font-family:var(--sans);font-size:clamp(13px,1.02vw,14.2px);font-weight:700;
+  line-height:1.38;letter-spacing:-.01em;word-break:keep-all;white-space:nowrap;
+  transition:background .28s var(--ease),color .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease)}
+.solbtn:hover{background:linear-gradient(180deg,var(--sg-h) 0%,var(--sg-l) 100%);border-color:var(--sg-h);color:#FFFFFF;
+  transform:translateY(-2px);
+  box-shadow:0 18px 28px -18px rgba(var(--sg-sh),1),inset 0 1px 0 rgba(255,255,255,.34)}
+.solbtn:active{background:var(--sg-d);border-color:var(--sg-d);transform:translateY(0);
+  box-shadow:0 6px 12px -12px rgba(var(--sg-sh),.9),inset 0 1px 2px rgba(0,0,0,.16)}
+.solbtn:focus-visible{outline-color:var(--gold)}
+.solcta{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;
+  margin-top:clamp(30px,3.4vw,44px);padding:clamp(17px,2vw,24px) clamp(20px,2.6vw,30px);
+  border:1px solid rgba(154,123,87,.42);border-radius:4px;background:#F2E9DA}
+.solcta p{margin:0;font-size:15px;line-height:1.65;font-weight:500;color:#2B2318}
+.solcta .btn{flex:0 0 auto}
+@media(max-width:900px){
+  .solgroup{margin-bottom:26px}
+  .solnote{font-size:12px;margin-bottom:12px}
+  .solgroup__head{gap:10px;padding-bottom:9px}
+  .solgroup__head::before{width:4px}
+  .solgroup__head::after{width:54px;height:2.5px}
+  .solgroup__title{font-size:17px;letter-spacing:-.01em}
+  .solrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+  /* 좁은 폰에서도 15개 단추 모두 한 줄 — 글자 폭에 맞춰 12~13.2px 사이로 살짝 줄인다 */
+  .solbtn{min-height:48px;padding:9px 5px;font-size:clamp(11.9px,3.28vw,13.2px);line-height:1.36}
+  .solcta{margin-top:26px;padding:16px 18px;gap:13px}
+  .solcta p{font-size:14px;line-height:1.6}
+  .solcta .btn{width:100%;justify-content:center}
+}
+/* 태블릿 폭(601~900px): 단추 두 개가 너무 넓어지지 않게 3열로 */
+@media(min-width:601px) and (max-width:900px){
+  .solrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .solbtn{min-height:52px;font-size:13.5px}
+}
+/* 좁은 PC·가로 태블릿(901~1200px): 6개·5개를 한 줄에 넣으면 글자가 접히므로 3열로 (2026-11-30) */
+@media(min-width:901px) and (max-width:1200px){
+  .solrow--6{--n:3}
+}
+@media(min-width:901px) and (max-width:980px){
+  .solrow--5{--n:3}
+}
+/* 아주 좁은 폰(340px 이하)은 두 열에서 글자가 넘치므로 한 열로 */
+@media(max-width:340px){
+  .solrow{grid-template-columns:1fr}
+}
 .card::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--gold);transition:width .5s var(--ease)}
 .card:hover{transform:translateY(-4px);border-color:rgba(197,164,126,.55);box-shadow:0 26px 50px -32px rgba(11,25,51,.4)}
 .card:hover::before{width:100%}
@@ -889,7 +965,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
   .hero__cred{border-top-color:rgba(197,164,126,.26);padding-bottom:clamp(30px,6vw,46px)}
   .hero__scroll{display:none}
   .philo__grid{grid-template-columns:1fr;gap:44px}
-  .venn{width:min(340px,88%)}
+  .venn{width:min(352px,94%)}
   .about__top{gap:30px}
   .about__body{grid-template-columns:1fr;gap:14px}
   .br-logo--nav{height:30px}
