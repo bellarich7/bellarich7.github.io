@@ -111,6 +111,16 @@ def main():
     img.save(OUT, 'WEBP', quality=QUALITY, method=6)
     bytes_out = OUT.stat().st_size
 
+    # 페이지 배경(.page) 그라데이션용 — 사진(배지 위) 가장자리 톤을 높이별로 샘플
+    # (데스크톱에서 카드 양옆에 보이는 배경이 사진 배경과 같은 톤으로 이어진다)
+    prof = []
+    n = 4
+    for i in range(n):
+        y = int(round(i * (WHITE_FROM - 2) / float(n - 1)))
+        band = a[max(0, y - 3):y + 4]
+        edge = np.concatenate([band[:, :40].reshape(-1, 3), band[:, -40:].reshape(-1, 3)])
+        prof.append(hexc(edge.mean(axis=0)))
+
     meta = {
         'src': str(SRC),
         'crop': [0, 0, W, CUT_BOTTOM],
@@ -128,6 +138,7 @@ def main():
         'page_top': hexc(top),
         'page_mid': hexc(mid),
         'page_bot': '#ffffff',       # 배지 아래를 흰색으로 이어 붙였으므로
+        'page_profile': prof,        # 위→아래 6단계 가장자리 톤
         'stage_h_at_390': round(390 * CUT_BOTTOM / float(W), 1),
         'bytes': bytes_out,
     }

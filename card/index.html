@@ -63,8 +63,9 @@ h1,h2,p{margin:0}
 .page{
   min-height:100vh;min-height:100dvh;
   display:flex;justify-content:center;align-items:flex-start;
-  /* 스튜디오 배경과 같은 회색 — assets/card-hero.json 의 가장자리 실측값 */
-  background:linear-gradient(180deg,#929292 0%,#888888 46%,#ffffff 100%);
+  /* 스튜디오 배경과 같은 회색 — assets/card-hero.json 의 가장자리 실측값.
+     데스크톱에서 카드 양옆으로 보이는 배경이 사진 배경 톤을 그대로 따라간다 */
+  background:linear-gradient(180deg,#929292 0px,#929292 44px,#989898 152px,#888888 261px,#818182 369px,#ffffff 100%);
 }
 .card{
   width:100%;max-width:430px;background:#fff;
