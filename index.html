@@ -524,10 +524,10 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .solgroup:last-of-type{margin-bottom:0}
 /* 1. 법인CEO 생애주기 — 원래의 깊은 네이비 (2026-11-30 저녁 복원) */
 .solgroup--life{--sg-l:#1B2F4D;--sg:#14243F;--sg-d:#0E1A30;--sg-h:#1F3557;--sg-ink:#14243F;--sg-sh:20,36,63}
-/* 2. 부동산·가업 승계 — 주황을 한 톤 더 차분하고 짙게 (2026-12-01) */
-.solgroup--suc{--sg-l:#B85A18;--sg:#A84B10;--sg-d:#8C3D0B;--sg-h:#BC6220;--sg-ink:#8E3F0D;--sg-sh:168,75,16}
-/* 3. 법인 재무·경영지원 — 녹색을 한 톤 더 차분하고 짙게 (2026-12-01) */
-.solgroup--fin{--sg-l:#1C7C4A;--sg:#166B3F;--sg-d:#0F5632;--sg-h:#1E8350;--sg-ink:#145E39;--sg-sh:22,107,63}
+/* 2. 부동산·가업 승계 — 자영님이 폰 화면에서 고른 주황(#CB5E13) 그대로 (2026-12-01 복원) */
+.solgroup--suc{--sg-l:#D26618;--sg:#CB5E13;--sg-d:#B2510D;--sg-h:#DC6C1E;--sg-ink:#A9510F;--sg-sh:203,94,19}
+/* 3. 법인 재무·경영지원 — 자영님이 폰 화면에서 고른 네이버 그린(#049142) 그대로 (2026-12-01 복원) */
+.solgroup--fin{--sg-l:#059B47;--sg:#049142;--sg-d:#037A37;--sg-h:#08B052;--sg-ink:#046B33;--sg-sh:4,145,66}
 .solgroup__head{display:flex;align-items:center;gap:13px;padding:0 0 11px;position:relative;
   border-bottom:1px solid rgba(var(--sg-sh),.22)}
 .solgroup__head::before{content:"";flex:0 0 auto;width:5px;height:clamp(21px,1.9vw,26px);border-radius:2px;background:var(--sg)}
@@ -539,8 +539,10 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .solrow--6{--n:6}
 .solrow--5{--n:5}
 .solrow--4{--n:4}
-/* 2026-12-01 자영님 지시 — 단추를 도톰하게 키우고, 안을 위(상품명)·아래 오른쪽(자세히 | 상담 신청)으로 나눈다.
-   상품명은 흰 글씨 800, 아래 링크는 흰 글씨 + 흰 밑줄, 단추 안쪽에는 은은한 흰 윤곽선을 둘러 입체감을 준다. */
+/* 2026-12-01 자영님 지시 — 이 도톰한 스타일은 PC에서만 보인다.
+   단추를 키우고(100px) 안을 위(상품명)·아래 오른쪽(자세히 | 상담 신청)으로 나눈다.
+   상품명은 흰 글씨 800, 아래 링크는 흰 글씨 + 흰 밑줄, 단추 안쪽에는 은은한 흰 윤곽선을 둘러 입체감을 준다.
+   폰(≤900px)은 아래 @media에서 이전 모습(납작한 네모·가운데 상품명만)으로 되돌린다. */
 .solbtn{display:flex;flex-direction:column;align-items:stretch;
   min-height:100px;padding:16px 12px 13px;border-radius:6px;
   background:linear-gradient(180deg,var(--sg-l) 0%,var(--sg) 56%,var(--sg-d) 100%);
@@ -580,11 +582,14 @@ h2 em{font-style:normal;color:var(--gold-d)}
   .solgroup__head::after{width:54px;height:2.5px}
   .solgroup__title{font-size:17px;letter-spacing:-.01em}
   .solrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
-  /* 좁은 폰에서도 15개 단추 모두 한 줄 — 글자 폭에 맞춰 조금씩 줄인다 (2026-12-01) */
-  .solbtn{min-height:82px;padding:13px 6px 11px;border-radius:6px}
-  /* 아주 좁은 폰(341~350px)에서도 15개가 한 줄에 들어가도록 아래 끝을 12.3px까지 연다 */
-  .solbtn__t{font-size:clamp(12.3px,3.6vw,13.6px);line-height:1.3}
-  .solbtn__more{font-size:11px;gap:6px;padding-top:8px}
+  /* 폰은 2026-12-01 이전 모습 그대로 — 납작한 네모·가운데 정렬 상품명 하나만 (자영님 지시)
+     안쪽 흰 윤곽선·구분선과 '자세히 | 상담 신청' 줄은 폰에서 숨긴다. */
+  .solbtn{min-height:48px;padding:9px 5px;border-radius:5px;flex-direction:row;
+    align-items:center;justify-content:center;text-align:center;
+    box-shadow:0 10px 20px -16px rgba(var(--sg-sh),.95),inset 0 1px 0 rgba(255,255,255,.26)}
+  /* 좁은 폰에서도 15개 단추 모두 한 줄 — 예전과 같은 11.9~13.2px */
+  .solbtn__t{font-size:clamp(11.9px,3.28vw,13.2px);font-weight:700;line-height:1.36;letter-spacing:-.01em}
+  .solbtn__more{display:none}
   .solcta{margin-top:26px;padding:16px 18px;gap:13px}
   .solcta p{font-size:14px;line-height:1.6}
   .solcta .btn{width:100%;justify-content:center}
@@ -592,9 +597,8 @@ h2 em{font-style:normal;color:var(--gold-d)}
 /* 태블릿 폭(601~900px): 단추 두 개가 너무 넓어지지 않게 3열로 */
 @media(min-width:601px) and (max-width:900px){
   .solrow{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .solbtn{min-height:92px}
-  .solbtn__t{font-size:13.6px}
-  .solbtn__more{font-size:11.5px}
+  .solbtn{min-height:52px}
+  .solbtn__t{font-size:13.5px}
 }
 /* 좁은 PC·가로 태블릿(901~1200px): 6개·5개를 한 줄에 넣으면 글자가 접히므로 3열로 (2026-11-30) */
 @media(min-width:901px) and (max-width:1200px){
