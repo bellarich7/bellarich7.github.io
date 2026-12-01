@@ -781,10 +781,13 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .cv1__card--cur li + li{border-top:0}
 .cv1__card--cur li::before{background:var(--gold)}
 .cv1__card--cur li b{color:#9A7B57;font-weight:700}
-/* 전직 카드: 순백 + 차분한 본문 */
+/* 전직 카드: 순백 + 본문.
+   2026-12-01 자영님: "전 경력사항의 밑에 글씨를 좀 진하게" — 흐려 보이던 전직 9줄을
+   현직과 같은 잉크색 #0B1933 으로 올리고 굵기를 400 → 500 으로 한 단계 두껍게 했다.
+   현직(600)과의 위계는 굵기 차이만으로 남기고, 글씨 크기·줄 간격·한 줄 맞춤은 그대로 둔다. */
 .cv1__card--past{background:#FFFFFF;border-color:rgba(11,25,51,.10);
   box-shadow:0 18px 40px -32px rgba(11,25,51,.35)}
-.cv1__card--past li{color:#424C5C;font-weight:400}
+.cv1__card--past li{color:#0B1933;font-weight:500}
 @media (max-width:900px){
   /* 폰에서도 전직 li 와 같은 14.8px */
   .cv1__card--cur li{font-size:14.8px;padding:6px 0 6px 14px;line-height:1.5}
@@ -1471,7 +1474,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
             <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
           </a>
           <a class="solbtn" href="/plan/startup-succession/">
-            <span class="solbtn__t">자녀창업법인으로</span>
+            <span class="solbtn__t">자녀창업법인</span>
             <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
           </a>
           <a class="solbtn" href="/plan/family-business/">
