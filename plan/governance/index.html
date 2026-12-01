@@ -624,14 +624,17 @@ h2 em{font-style:normal;color:var(--gold-d)}
   /* 2026-12-02 자영님 확정(2번 시안) — 폰도 PC 1안과 같은 '네모 카드' 모양으로 (2열).
      위에 상품명, 아래 오른쪽에 '자세히 | 상담 신청'(가로 구분선 없음), 안쪽 흰 윤곽선으로 입체감.
      · 1번 갈래(네이비 6) 2열×3줄 · 2번 갈래(골드 4) 2열×2줄 · 3번 갈래(아이보리 6, 6번째 = 1:1 상담 칸) */
-  .solbtn{min-height:118px;padding:13px 12px 11px;border-radius:6px;
+  /* 2026-12-02 자영님 지시 — 폰 카드 높이를 1/3 줄인다(118px → 80px).
+     패딩도 13/12/11 → 12/11/10으로 함께 줄이고, '자세히 | 상담 신청' 위 여백을 8→6px로 조여
+     2줄 상품명 카드도 80px 안에 꽉 차게 들어간다. */
+  .solbtn{min-height:80px;padding:12px 11px 10px;border-radius:6px;
     flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;
     box-shadow:0 10px 18px -16px rgba(var(--sg-sh),.80),
       inset 0 1px 0 rgba(255,255,255,.48),inset 0 0 0 1px rgba(255,255,255,.20)}
   .solbtn__t{font-size:13px;font-weight:800;line-height:1.34;letter-spacing:-.025em;
     white-space:normal;word-break:keep-all;text-wrap:balance}
   .solbtn__more{display:flex;align-items:center;justify-content:flex-end;gap:6px;width:100%;
-    margin-top:auto;padding-top:8px;border-top:0 none;
+    margin-top:auto;padding-top:6px;border-top:0 none;
     font-size:11px;font-weight:600;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
   .solbtn__more span{text-decoration-thickness:1px;text-underline-offset:3px}
   .solbtn__more i{height:9px}
@@ -642,10 +645,10 @@ h2 em{font-style:normal;color:var(--gold-d)}
   .solgroup--fin .solbtn{box-shadow:0 10px 18px -16px rgba(20,36,63,.28),inset 0 1px 0 #FFFFFF}
   /* 6번째 상담 칸 — 앞 5개와 똑같은 아이보리 카드, '1:1 상담 신청 →'만 작은 남색 알약 */
   .solbtn--cta{display:flex}
-  .solbtn--cta .solbtn__t{font-size:12.5px;line-height:1.4;letter-spacing:-.02em;color:#14243F}
-  .solbtn--cta .solbtn__more{color:#14243F;justify-content:flex-end;gap:0}
+  .solbtn--cta .solbtn__t{font-size:12.5px;line-height:1.3;letter-spacing:-.02em;color:#14243F}
+  .solbtn--cta .solbtn__more{color:#14243F;justify-content:flex-end;gap:0;padding-top:4px}
   .solbtn--cta .solbtn__more span{display:inline-block;background:#14243F;color:#FCF9F3;
-    padding:5px 9px 6px;border-radius:3px;text-decoration:none;font-weight:700;
+    padding:3px 9px 3px;border-radius:3px;text-decoration:none;font-weight:700;
     font-size:10.5px;letter-spacing:.01em;line-height:1.1}
   .solbtn--cta:hover .solbtn__more span,
   .solbtn--cta:active .solbtn__more span{background:#0B1933;color:#FFFFFF}
@@ -655,11 +658,18 @@ h2 em{font-style:normal;color:var(--gold-d)}
 /* 태블릿 폭(601~900px): 카드가 너무 넓어지지 않게 3열 + 조금 큰 카드 */
 @media(min-width:601px) and (max-width:900px){
   .solrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .solbtn{min-height:132px;padding:16px 14px 13px;border-radius:7px}
+  /* 태블릿도 같은 비율로 132px → 92px (2026-12-02) */
+  .solbtn{min-height:92px;padding:14px 13px 11px;border-radius:7px}
   .solbtn__t{font-size:15.5px}
   .solbtn__more{font-size:13px;gap:7px}
-  .solbtn--cta .solbtn__t{font-size:14.5px}
-  .solbtn--cta .solbtn__more span{font-size:12px;padding:6px 12px 7px}
+  .solbtn--cta .solbtn__t{font-size:14px;line-height:1.28}
+  .solbtn--cta .solbtn__more{padding-top:4px}
+  .solbtn--cta .solbtn__more span{font-size:11.5px;padding:5px 11px 5px}
+}
+/* 아주 좁은 폰(341~374px) — 6번째 상담 칸 제목('어떤 메뉴를 골라야 할지')이 3줄로 넘쳐
+   그 줄만 카드가 커지는 것을 막는다. 12.5px → 11.4px이면 341px에서도 두 줄에 들어간다. (2026-12-02) */
+@media(min-width:341px) and (max-width:374px){
+  .solbtn--cta .solbtn__t{font-size:11.4px;letter-spacing:-.03em}
 }
 /* 좁은 PC·가로 태블릿(901~1200px): 6개·5개를 한 줄에 넣으면 글자가 접히므로 3열로 (2026-11-30) */
 @media(min-width:901px) and (max-width:1200px){
