@@ -419,10 +419,10 @@ h2 em{font-style:normal;color:var(--gold-d)}
 }
 
 /* ---------- marquee band ---------- */
-.band{background:var(--navy-2);color:#FFFFFF;font-weight:600;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden}
+.band{background:var(--navy-2);color:var(--gold-l);font-weight:600;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden}
 .band__track{display:flex;gap:0;white-space:nowrap;animation:slide 42s linear infinite;width:max-content}
 .band__track span{display:inline-flex;align-items:center;gap:26px;padding:16px 26px;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase}
-.band__track span::after{content:"◆";font-size:7px;color:var(--gold);opacity:.8}
+.band__track span::after{content:"◆";font-size:7px;color:var(--gold-l);opacity:.62}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- philosophy ---------- */
@@ -645,6 +645,9 @@ h2 em{font-style:normal;color:var(--gold-d)}
 /* 카드는 폭·크기 그대로 두고 화면 가운데로 (margin-inline:auto) */
 .philo__video{max-width:680px;margin:clamp(34px,4.2vw,54px) auto 0}
 .about__top{display:block}
+/* 사진 아래 4개 동그라미 삭제(2026-12-01) 후, 히어로 사진 바로 밑으로 소개 글씨가 올라오도록
+   이 섹션의 위 여백만 일반 섹션(52~96px)보다 훨씬 작게 둔다. */
+#about{padding-top:clamp(16px,2vw,28px)}
 .about__body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.2vw,52px)}
 .about__body p{font-size:17.5px;line-height:1.85;color:var(--muted);font-weight:500;margin:0}
 /* 대표 소개 영상 카드 — 철학 섹션 마지막(벤다이어그램·융합모델 문구 다음)의 소개 영상.
@@ -678,8 +681,6 @@ h2 em{font-style:normal;color:var(--gold-d)}
   color:var(--gold-d);border-bottom:1px solid rgba(154,123,87,.45);padding-bottom:2px;white-space:nowrap}
 .video-card__yt:hover{color:#7A5B36;border-bottom-color:#7A5B36}
 .video-card__yt i{font-style:normal;font-size:10px;color:var(--gold);transform:translateY(-.5px)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(16px,2.2vw,24px)}
-.chip{font-size:13px;letter-spacing:.02em;color:#0B1933;border:1px solid rgba(11,25,51,.28);padding:7px 14px;border-radius:999px;background:#fff;font-weight:600}
 
 /* 경력사항 — 1-B 대비 카드형 · 웜베이지 밴드 (2026-11-30 1-B 확정).
    경력 블록만 웜베이지(#EDE7DC) 풀폭 밴드로 깔고, 그 위에 현직(네이비 카드 · 순백 글씨)과
@@ -1244,12 +1245,8 @@ h2 em{font-style:normal;color:var(--gold-d)}
   <section class="section" id="about">
     <div class="wrap">
       <div class="about__top">
-        <div class="chips rv">
-          <span class="chip">부동산전문가 20년</span>
-          <span class="chip">법인전문가 10년</span>
-          <span class="chip">공인중개사</span>
-          <span class="chip">CFP</span>
-        </div>
+        <!-- 사진 아래 4개 동그라미(부동산전문가 20년·법인전문가 10년·공인중개사·CFP)는
+             2026-12-01 자영님 지시로 삭제. 소개 글씨가 사진 바로 밑으로 올라오도록 아래 #about 여백도 함께 줄였다. -->
         <div class="about__body rv">
           <p>법인과 부동산을 융합해 자산을 설계하고, 가문을 이어가는 시스템 — 그리고 ‘법인과 부동산을 잇는 자산관리’로 시너지를 완성하는 곳입니다.</p>
           <p>중소기업 CEO와 가족법인에 특화된 부동산 자산관리 노하우를 전수하고, 안정적인 자산 증식 및 성공적인 가업 승계를 달성하는 것이 목표입니다.</p>
