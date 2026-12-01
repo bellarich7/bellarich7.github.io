@@ -15,13 +15,23 @@
     흰색보다 어두운 픽셀(글씨·로고)만 원본 그대로 남기고 나머지 배지 바탕만 흰색으로 올린다.
   · 페이지 배경색은 사진 가장자리에서 샘플한다(card-hero.json).
 
+  자영님 지시(2026-12-01 19:34): "그거 눌렀을 때 안에 들어간 사진도 색깔이 차이가 있어.
+  거기도 맞춰 줘."
+  · 원본 스튜디오 배경의 좌·우 톤 차이와 세로 질감 경계를 card/harmonize_grey.py 로
+    한 그라데이션으로 정리한 뒤(card-hero 의 양옆이 인물 뒤 톤과 같아진다) 흰 배지를
+    다시 채운다. 인물은 건드리지 않는다.
+
   python3 card/make_card_hero_badge.py
 """
 import json
 import pathlib
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import harmonize_grey  # noqa: E402
 
 ROOT = pathlib.Path('/workspace/bellarich-site')
 SRC = ROOT / 'assets' / '_src_ceo-badge-1130.jpg'
@@ -60,6 +70,9 @@ def main():
     assert (W, H) == (1080, 1094), (W, H)
 
     arr = np.asarray(im.crop((0, 0, W, CUT_BOTTOM))).astype(np.float32)
+    # 2026-12-01: 스튜디오 배경 톤·질감을 한 그라데이션으로 정리(인물은 그대로)
+    arr, harom_info = harmonize_grey.harmonize(arr, white_fade=(WHITE_FROM - 11, WHITE_FROM - 1))
+    print('harmonised background:', harom_info)
     h, w, _ = arr.shape
 
     # 배지 안쪽(둥근 사각형) — 아래 모서리는 사진 밖으로 빼서 바닥은 각지게 둔다.
