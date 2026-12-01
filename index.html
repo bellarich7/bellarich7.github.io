@@ -524,10 +524,10 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .solgroup:last-of-type{margin-bottom:0}
 /* 1. 법인CEO 생애주기 — 원래의 깊은 네이비 (2026-11-30 저녁 복원) */
 .solgroup--life{--sg-l:#1B2F4D;--sg:#14243F;--sg-d:#0E1A30;--sg-h:#1F3557;--sg-ink:#14243F;--sg-sh:20,36,63}
-/* 2. 부동산·가업 승계 — 밝은 주황에서 한 톤 다운 */
-.solgroup--suc{--sg-l:#D26618;--sg:#CB5E13;--sg-d:#B2510D;--sg-h:#DC6C1E;--sg-ink:#A9510F;--sg-sh:203,94,19}
-/* 3. 법인 재무·경영지원 — 네이버 그린에서 한 톤 다운 */
-.solgroup--fin{--sg-l:#059B47;--sg:#049142;--sg-d:#037A37;--sg-h:#08B052;--sg-ink:#046B33;--sg-sh:4,145,66}
+/* 2. 부동산·가업 승계 — 주황을 한 톤 더 차분하고 짙게 (2026-12-01) */
+.solgroup--suc{--sg-l:#B85A18;--sg:#A84B10;--sg-d:#8C3D0B;--sg-h:#BC6220;--sg-ink:#8E3F0D;--sg-sh:168,75,16}
+/* 3. 법인 재무·경영지원 — 녹색을 한 톤 더 차분하고 짙게 (2026-12-01) */
+.solgroup--fin{--sg-l:#1C7C4A;--sg:#166B3F;--sg-d:#0F5632;--sg-h:#1E8350;--sg-ink:#145E39;--sg-sh:22,107,63}
 .solgroup__head{display:flex;align-items:center;gap:13px;padding:0 0 11px;position:relative;
   border-bottom:1px solid rgba(var(--sg-sh),.22)}
 .solgroup__head::before{content:"";flex:0 0 auto;width:5px;height:clamp(21px,1.9vw,26px);border-radius:2px;background:var(--sg)}
@@ -539,18 +539,31 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .solrow--6{--n:6}
 .solrow--5{--n:5}
 .solrow--4{--n:4}
-.solbtn{display:flex;align-items:center;justify-content:center;text-align:center;
-  min-height:58px;padding:10px 8px;border-radius:5px;
+/* 2026-12-01 자영님 지시 — 단추를 도톰하게 키우고, 안을 위(상품명)·아래 오른쪽(자세히 | 상담 신청)으로 나눈다.
+   상품명은 흰 글씨 800, 아래 링크는 흰 글씨 + 흰 밑줄, 단추 안쪽에는 은은한 흰 윤곽선을 둘러 입체감을 준다. */
+.solbtn{display:flex;flex-direction:column;align-items:stretch;
+  min-height:100px;padding:16px 12px 13px;border-radius:6px;
   background:linear-gradient(180deg,var(--sg-l) 0%,var(--sg) 56%,var(--sg-d) 100%);
-  border:1px solid var(--sg-d);color:#FFFFFF;
-  box-shadow:0 10px 20px -16px rgba(var(--sg-sh),.95),inset 0 1px 0 rgba(255,255,255,.26);
-  text-shadow:0 1px 2px rgba(0,0,0,.28),0 0 1px rgba(0,0,0,.22);
-  font-family:var(--sans);font-size:clamp(13px,1.02vw,14.2px);font-weight:700;
-  line-height:1.38;letter-spacing:-.01em;word-break:keep-all;white-space:nowrap;
+  border:1px solid var(--sg-d);color:#FFFFFF;text-align:left;
+  box-shadow:0 14px 24px -18px rgba(var(--sg-sh),.95),
+    inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.22),
+    inset 0 -18px 28px -22px rgba(0,0,0,.45);
+  text-shadow:0 1px 2px rgba(0,0,0,.26),0 0 1px rgba(0,0,0,.2);
+  font-family:var(--sans);
   transition:background .28s var(--ease),color .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease)}
+.solbtn__t{display:block;font-size:clamp(13.6px,1.12vw,15.2px);font-weight:800;line-height:1.32;
+  letter-spacing:-.025em;word-break:keep-all;white-space:nowrap}
+.solbtn__more{display:flex;align-items:center;justify-content:flex-end;gap:7px;width:100%;margin-top:auto;
+  padding-top:9px;border-top:1px solid rgba(255,255,255,.18);
+  font-size:12px;font-weight:600;line-height:1.1;letter-spacing:-.01em;color:#FFFFFF;white-space:nowrap}
+.solbtn__more span{text-decoration:underline;text-decoration-color:rgba(255,255,255,.92);
+  text-decoration-thickness:1px;text-underline-offset:3.5px;transition:opacity .28s var(--ease)}
+.solbtn__more i{display:block;width:1px;height:9px;background:rgba(255,255,255,.62)}
+.solbtn:hover .solbtn__more span{text-decoration-color:#FFFFFF;opacity:1}
 .solbtn:hover{background:linear-gradient(180deg,var(--sg-h) 0%,var(--sg-l) 100%);border-color:var(--sg-h);color:#FFFFFF;
   transform:translateY(-2px);
-  box-shadow:0 18px 28px -18px rgba(var(--sg-sh),1),inset 0 1px 0 rgba(255,255,255,.34)}
+  box-shadow:0 20px 30px -18px rgba(var(--sg-sh),1),inset 0 1px 0 rgba(255,255,255,.42),
+    inset 0 0 0 1px rgba(255,255,255,.26)}
 .solbtn:active{background:var(--sg-d);border-color:var(--sg-d);transform:translateY(0);
   box-shadow:0 6px 12px -12px rgba(var(--sg-sh),.9),inset 0 1px 2px rgba(0,0,0,.16)}
 .solbtn:focus-visible{outline-color:var(--gold)}
@@ -567,8 +580,10 @@ h2 em{font-style:normal;color:var(--gold-d)}
   .solgroup__head::after{width:54px;height:2.5px}
   .solgroup__title{font-size:17px;letter-spacing:-.01em}
   .solrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
-  /* 좁은 폰에서도 15개 단추 모두 한 줄 — 글자 폭에 맞춰 12~13.2px 사이로 살짝 줄인다 */
-  .solbtn{min-height:48px;padding:9px 5px;font-size:clamp(11.9px,3.28vw,13.2px);line-height:1.36}
+  /* 좁은 폰에서도 15개 단추 모두 한 줄 — 글자 폭에 맞춰 조금씩 줄인다 (2026-12-01) */
+  .solbtn{min-height:82px;padding:13px 6px 11px;border-radius:6px}
+  .solbtn__t{font-size:clamp(12.9px,3.6vw,13.6px);line-height:1.3}
+  .solbtn__more{font-size:11px;gap:6px;padding-top:8px}
   .solcta{margin-top:26px;padding:16px 18px;gap:13px}
   .solcta p{font-size:14px;line-height:1.6}
   .solcta .btn{width:100%;justify-content:center}
@@ -576,7 +591,9 @@ h2 em{font-style:normal;color:var(--gold-d)}
 /* 태블릿 폭(601~900px): 단추 두 개가 너무 넓어지지 않게 3열로 */
 @media(min-width:601px) and (max-width:900px){
   .solrow{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .solbtn{min-height:52px;font-size:13.5px}
+  .solbtn{min-height:92px}
+  .solbtn__t{font-size:13.6px}
+  .solbtn__more{font-size:11.5px}
 }
 /* 좁은 PC·가로 태블릿(901~1200px): 6개·5개를 한 줄에 넣으면 글자가 접히므로 3열로 (2026-11-30) */
 @media(min-width:901px) and (max-width:1200px){
@@ -1412,12 +1429,30 @@ h2 em{font-style:normal;color:var(--gold-d)}
           <h3 class="solgroup__title">법인CEO 생애주기별 부동산 플랜</h3>
         </div>
         <div class="solrow solrow--6">
-          <a class="solbtn" href="/plan/office/">사옥/공장 만들기 플랜</a>
-          <a class="solbtn" href="/plan/family-corp/">가족법인 부동산 플랜</a>
-          <a class="solbtn" href="/plan/retirement/">CEO 은퇴 플랜</a>
-          <a class="solbtn" href="/plan/home-for-kids/">CEO 자녀 보금자리 플랜</a>
-          <a class="solbtn" href="/plan/tax/">개인소득세 절세 플랜</a>
-          <a class="solbtn" href="/plan/asset/">부동산 자산운용 플랜</a>
+          <a class="solbtn" href="/plan/office/">
+            <span class="solbtn__t">사옥/공장 만들기 플랜</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
+          <a class="solbtn" href="/plan/family-corp/">
+            <span class="solbtn__t">가족법인 부동산 플랜</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
+          <a class="solbtn" href="/plan/retirement/">
+            <span class="solbtn__t">CEO 은퇴 플랜</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
+          <a class="solbtn" href="/plan/home-for-kids/">
+            <span class="solbtn__t">CEO 자녀 보금자리 플랜</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
+          <a class="solbtn" href="/plan/tax/">
+            <span class="solbtn__t">개인소득세 절세 플랜</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
+          <a class="solbtn" href="/plan/asset/">
+            <span class="solbtn__t">부동산 자산운용 플랜</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
         </div>
       </div>
 
@@ -1426,10 +1461,22 @@ h2 em{font-style:normal;color:var(--gold-d)}
           <h3 class="solgroup__title">부동산·가업 승계 플랜</h3>
         </div>
         <div class="solrow solrow--4">
-          <a class="solbtn" href="/plan/in-kind/">부동산 승계 플랜</a>
-          <a class="solbtn" href="/plan/startup-succession/">자녀창업법인으로</a>
-          <a class="solbtn" href="/plan/family-business/">가업상속공제 · 증여특례</a>
-          <a class="solbtn" href="/plan/trust/">상속 · 증여 신탁</a>
+          <a class="solbtn" href="/plan/in-kind/">
+            <span class="solbtn__t">부동산 승계 플랜</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
+          <a class="solbtn" href="/plan/startup-succession/">
+            <span class="solbtn__t">자녀창업법인으로</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
+          <a class="solbtn" href="/plan/family-business/">
+            <span class="solbtn__t">가업상속공제 · 증여특례</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
+          <a class="solbtn" href="/plan/trust/">
+            <span class="solbtn__t">상속 · 증여 신탁</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
         </div>
       </div>
 
@@ -1438,11 +1485,26 @@ h2 em{font-style:normal;color:var(--gold-d)}
           <h3 class="solgroup__title">법인 재무·경영지원 플랜</h3>
         </div>
         <div class="solrow solrow--5">
-          <a class="solbtn" href="/plan/credit/">재무구조·신용등급 개선</a>
-          <a class="solbtn" href="/plan/governance/">주주이익 환원·지배구조</a>
-          <a class="solbtn" href="/plan/incorporation/">개인사업자 법인전환</a>
-          <a class="solbtn" href="/plan/welfare-fund/">사내근로복지기금</a>
-          <a class="solbtn" href="/plan/ma/">M&amp;A·분할합병·법인설립</a>
+          <a class="solbtn" href="/plan/credit/">
+            <span class="solbtn__t">재무구조·신용등급 개선</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
+          <a class="solbtn" href="/plan/governance/">
+            <span class="solbtn__t">주주이익 환원·지배구조</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
+          <a class="solbtn" href="/plan/incorporation/">
+            <span class="solbtn__t">개인사업자 법인전환</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
+          <a class="solbtn" href="/plan/welfare-fund/">
+            <span class="solbtn__t">사내근로복지기금</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
+          <a class="solbtn" href="/plan/ma/">
+            <span class="solbtn__t">M&amp;A·분할합병·법인설립</span>
+            <span class="solbtn__more"><span>자세히</span><i></i><span>상담 신청</span></span>
+          </a>
         </div>
       </div>
 
