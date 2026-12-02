@@ -527,8 +527,8 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .solgroup:last-of-type{margin-bottom:0}
 /* 1. 법인CEO 생애주기 — 네이비 단추 그대로, 갈래 제목·막대만 진한 남색 #0B1933 (2026-12-02) */
 .solgroup--life{--sg-l:#1B2F4D;--sg:#14243F;--sg-d:#0E1A30;--sg-h:#1F3557;--sg-ink:#14243F;--sg-sh:20,36,63;--sg-tt:#0B1933}
-/* 2. 부동산·가업 승계 — 단추는 골드 바탕 + 밤색 글씨, 갈래 제목·막대는 짙은 밤색 #3D2516 (2026-12-02) */
-.solgroup--suc{--sg-l:#E3CC9F;--sg:#D5B883;--sg-d:#C6A468;--sg-h:#EDD9B2;--sg-ink:#3D2516;--sg-sh:74,46,27;--sg-tt:#3D2516}
+/* 2. 부동산·가업 승계 — 단추는 골드 바탕 + 진한 검정 글씨, 갈래 제목·막대도 진한 검정 #0B0B0B (2026-12-02 자영님 지시) */
+.solgroup--suc{--sg-l:#E3CC9F;--sg:#D5B883;--sg-d:#C6A468;--sg-h:#EDD9B2;--sg-ink:#0B0B0B;--sg-sh:74,46,27;--sg-tt:#0B0B0B}
 /* 3. 법인 재무·경영지원 — 단추는 환한 아이보리 + 남색 글씨, 갈래 제목·막대는 남색 #0B1933 (2026-12-02) */
 .solgroup--fin{--sg-l:#FFFFFF;--sg:#FDFAF5;--sg-d:#FAF6EE;--sg-h:#FFFFFF;--sg-ink:#14243F;--sg-sh:20,36,63;--sg-tt:#0B1933}
 .solgroup__head{display:flex;align-items:center;gap:13px;padding:0 0 11px;position:relative;
@@ -578,20 +578,20 @@ h2 em{font-style:normal;color:var(--gold-d)}
 /* 2·3번 갈래 단추 색 — PC 1안과 같은 값으로 폰·태블릿에도 같이 넣는다 (2026-12-02 확정).
    모양(납작한 단추·2열·48px·글자 크기)은 손대지 않고 색·테두리만 바꾼다. */
 .solgroup--suc .solbtn{background:linear-gradient(180deg,#E3CC9F 0%,#D5B883 54%,#C6A468 100%);
-  border-color:#BC9C62;color:#3D2516;text-shadow:none;
+  border-color:#BC9C62;color:#0B0B0B;text-shadow:none;
   box-shadow:0 12px 22px -18px rgba(74,46,27,.50),inset 0 1px 0 rgba(255,255,255,.62),
     inset 0 0 0 1px rgba(255,252,244,.34),inset 0 -18px 26px -22px rgba(74,46,27,.28)}
 .solgroup--suc .solbtn:hover{background:linear-gradient(180deg,#EDD9B2 0%,#DFC392 100%);
-  border-color:#C6A468;color:#3D2516;
+  border-color:#C6A468;color:#0B0B0B;
   box-shadow:0 18px 28px -18px rgba(74,46,27,.55),inset 0 1px 0 rgba(255,255,255,.72),
     inset 0 0 0 1px rgba(255,252,244,.40)}
-.solgroup--suc .solbtn:active{background:#C6A468;border-color:#B08F55;color:#3D2516;
+.solgroup--suc .solbtn:active{background:#C6A468;border-color:#B08F55;color:#0B0B0B;
   box-shadow:0 6px 12px -12px rgba(74,46,27,.55),inset 0 1px 2px rgba(74,46,27,.18)}
-.solgroup--suc .solbtn__t{color:#3D2516}
-.solgroup--suc .solbtn__more{color:#4A2E1B;border-top-color:rgba(74,46,27,.28)}
-.solgroup--suc .solbtn__more span{text-decoration-color:rgba(74,46,27,.85)}
-.solgroup--suc .solbtn__more i{background:rgba(74,46,27,.45)}
-.solgroup--suc .solbtn:hover .solbtn__more span{text-decoration-color:#3D2516;opacity:1}
+.solgroup--suc .solbtn__t{color:#0B0B0B}
+.solgroup--suc .solbtn__more{color:#1A1A1A;border-top-color:rgba(26,26,26,.22)}
+.solgroup--suc .solbtn__more span{text-decoration-color:rgba(26,26,26,.85)}
+.solgroup--suc .solbtn__more i{background:rgba(26,26,26,.45)}
+.solgroup--suc .solbtn:hover .solbtn__more span{text-decoration-color:#1A1A1A;opacity:1}
 .solgroup--fin .solbtn{background:linear-gradient(180deg,#FFFFFF 0%,#FDFAF5 52%,#FAF6EE 100%);
   border:1.5px solid #B8A389;color:#14243F;text-shadow:none;
   box-shadow:0 14px 24px -18px rgba(20,36,63,.30),inset 0 1px 0 rgba(255,255,255,1)}
