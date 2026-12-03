@@ -18,7 +18,7 @@
   - `/index.html` — 메인(한 파일에 이미지·로고가 base64로 들어간 단일 HTML)
   - `/plan/{슬러그}/index.html` — 솔루션 상세 페이지 15개 (tax, in-kind, retirement, office, family-corp, governance, trust, incorporation, startup-succession, family-business, home-for-kids, welfare-fund, ma, asset, credit)
   - `/check/` — 1분 법인 자산 건강검진
-  - `/card/` — 전자명함
+  - `/card/` — 전자명함 **삭제됨**(2026-12-04, 주소 접속 시 404). 소스·결과물은 이 브랜치의 2026-12-04 이전 커밋(`c6dc7d2`까지)에 남아 있어 되살릴 수 있습니다.
 
 ## 폴더 안내
 
@@ -30,7 +30,7 @@
 | `build_check.py` | 빌드 결과 점검 |
 | `assets/` | 로고·대표 사진·책 표지·영상(`intro.mp4` 로고 소개 영상, `tax-venture.mp4` 절세 플랜 영상) 등 실제 사이트에 쓰는 파일 |
 | `plan/` | 빌드로 만들어진 상세 페이지 결과물 |
-| `check/`, `card/` | 건강검진·전자명함 페이지(원본과 결과물) |
+| `check/` | 1분 법인 자산 건강검진 페이지(원본과 결과물) |
 | `shots/` | 작업 중 화면 검증 스크린샷 |
 | `tmp/` | 작업 중 임시 파일(대표 사진 원본·시안 등) |
 | `check_*.py`, `chk_*.py`, `measure_*.py`, `shot_*.py`, `verify_*.py`, `make_*.py`, `test_*.py` 등 | 제작 중 레이아웃 실측·캡처·점검에 쓴 보조 스크립트. 사이트 동작에는 필요 없지만, 나중에 직접 고칠 때 참고용으로 전부 넣어 두었습니다. |
