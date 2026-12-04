@@ -25,6 +25,13 @@
 - **영상 넣는 법**: `assets/plan-tax.mp4`(썸네일을 쓰려면 `assets/plan-tax.jpg`)를 넣고 `python3 build.py`를 다시 돌리면 설명과 하단 버튼 사이에 영상 카드가 자동으로 생깁니다(파일이 없으면 영상 영역 자체가 페이지에 없음 — 빈 검은 박스 없음). 재생 방식은 로고 소개 영상과 같습니다: 썸네일 클릭 → 같은 자리에서 재생, `preload="none"`, `playsinline`, 소리 켜짐.
 - `build.py`는 `bellarich-deploy/` 폴더가 있으면 `index.html`과 `plan/`을 그쪽으로 자동 복사합니다(커밋·푸시는 따로).
 
+## 칼럼 페이지 `/column/` (2026-12-04 신설)
+- `column/_column.src.html` : 칼럼 페이지 틀. 메인 `_index.src.html`의 `<style>`을 `__CSS__` 자리에 넣어 같은 디자인을 씁니다(로고 스프라이트 `__LOGO__`, 상담 폼 `__FORM__`).
+- `column/build_column.py` : `column/index.html` 생성 + `bellarich-deploy/column/` 복사. `python3 build.py` 맨 끝에서 이 스크립트가 함께 실행되므로 **빌드는 `python3 build.py` 한 번이면 됩니다.**
+- 지금은 6개 주제(법인부동산·사옥 전략 / 부동산·가업 승계 / 법인 재무·경영지원 / 벤처투자 소득공제 / 현장 매물 투어 / 3분 CEO 브리핑·칼럼)의 `칼럼 준비 중` 카드만 있습니다. 글을 올릴 때는 `_column.src.html`의 `.ccard` 안에 본문·링크를 넣고 다시 빌드합니다.
+- 하단 버튼: `1:1 상담 신청`(구글 폼) · `내 소득세 절세 금액 알아보기`(`/sim/`) · `1분 자산 건강검진`(`/check/`).
+- `sitemap.xml`(배포 브랜치)에 `https://bellarich.co.kr/column/`을 넣어 두었습니다.
+
 ## 화면 구성 (순서)
 1. Hero — 로고 배지 + 대표 프로필 컷아웃(우측) + `상담 신청`(구글 폼) 버튼
    - 버튼 아래 `.hero__cred` = About the CEO 머리 블록(eyebrow · 김자영 대표 · 역할 라인 · 인용구). 원래 `#about` 머리에 있던 것을 2026-11-24 4차에서 히어로로 올렸습니다. 2026-11-25 6차에서 이름/역할/인용구를 키우고 인용구를 두 줄 가운데 정렬로 바꿨습니다(사진은 90% 높이로 줄임).

@@ -565,3 +565,13 @@ if os.path.isdir(DEPLOY):
     print('copied to', DEPLOY, ':', len(files), 'file(s)')
 else:
     print('deploy folder not found — skipped copy')
+
+# ============================================================
+#  칼럼 페이지  /column/index.html
+#  column/_column.src.html + 메인 CSS + 로고로 만듭니다(build_column.py).
+#  이 스크립트는 결과를 스스로 배포 폴더로 복사합니다.
+# ============================================================
+import sys
+sys.path.insert(0, os.path.join(HERE, 'column'))
+import build_column  # noqa: E402
+build_column.main()
