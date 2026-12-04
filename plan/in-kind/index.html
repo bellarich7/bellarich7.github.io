@@ -969,9 +969,13 @@ h2 em{font-style:normal;color:var(--gold-d)}
 
 /* ---------- contact ---------- */
 .contact{position:relative;overflow:hidden}
+/* 2026-12-04: '칼럼 →' 단추 아래에서 푸터 로고까지 여백을 줄인다 — 컨택트 하단·푸터 상단 패딩을 절반 수준으로 */
+.contact{padding-bottom:16px}
 .contact::before{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:
   radial-gradient(80% 100% at 78% 100%,rgba(197,164,126,.16) 0%,rgba(197,164,126,0) 62%);pointer-events:none}
-.contact__grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(34px,6vw,80px);align-items:center}
+.contact__grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(34px,6vw,80px);align-items:end}
+/* 2026-12-04: 두 칸이 한 줄인 폭에서는 오른쪽 상자를 왼쪽 SNS 줄과 아랫선을 맞춘다 —
+   '칼럼 →' 단추 아래로 남던 빈 자리를 덜어 푸터와 가깝게 붙인다. */
 .contact h2{font-size:clamp(27px,3.6vw,46px)}
 /* 2026-12-04: 왼쪽 큰 전화번호(TEL) 자리를 '1:1 상담 신청 →'(구글 폼) 골드 버튼으로 교체.
    네이비 바탕에서 가장 먼저 눈에 들어오도록 골드로 꽉 채우고, 옆 상자 버튼보다 한 단계 크게 둔다. */
@@ -982,6 +986,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
   box-shadow:0 16px 32px -20px rgba(197,164,126,.95);transition:.38s var(--ease)}
 .contact__cta:hover{background:#D2B491;border-color:#D2B491;transform:translateY(-2px);box-shadow:0 20px 34px -20px rgba(197,164,126,1)}
 .contact__cta span{font-size:14px;letter-spacing:0;transform:translateY(-.5px)}
+.contact__direct{font-size:15px;letter-spacing:.02em;color:rgba(255,255,255,.78);line-height:1.9}
 .contact__mail{font-size:15px;letter-spacing:.03em;color:rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:3px}
 .contact__mail:hover{color:#fff;border-color:var(--gold)}
 .contact__panel{border:1px solid rgba(255,255,255,.14);padding:clamp(22px,2.6vw,32px);background:rgba(255,255,255,.03);backdrop-filter:blur(2px)}
@@ -1000,12 +1005,12 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .sns__i--blog{background:#03C75A}
 .sns__i--insta{background:radial-gradient(circle at 28% 102%,#FEDA75 0%,#FA7E1E 24%,#D62976 52%,#962FBF 78%,#4F5BD5 100%)}
 
-.footer{background:var(--navy);color:rgba(255,255,255,.66);padding:clamp(34px,4vw,52px) 0}
+.footer{background:var(--navy);color:rgba(255,255,255,.72);padding:clamp(6px,.6vw,9px) 0 clamp(24px,2.8vw,34px)}
 .footer__in{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end}
 .footer .logo{font-size:19px;color:rgba(255,255,255,.9)}
-.footer__info{font-size:12.5px;line-height:1.9}
-.footer__info b{color:rgba(255,255,255,.9);font-weight:500}
-.footer__note{max-width:620px;font-size:11.5px;line-height:1.8;color:rgba(255,255,255,.46);margin-top:18px}
+/* 2026-12-04: 주소·전화·이메일만 남기고, 글씨를 한 단계 키워 시원하게 */
+.footer__info{font-size:14.5px;line-height:1.8;letter-spacing:.005em}
+.footer__info b{color:rgba(255,255,255,.94);font-weight:600}
 
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:120;display:flex;justify-content:flex-end;align-items:stretch;
@@ -1120,6 +1125,8 @@ h2 em{font-style:normal;color:var(--gold-d)}
      (PC와 같은 원칙 — 로고는 한 번에 하나만) 자리를 계속 차지하므로 레이아웃은 흔들리지 않는다. */
   body:has(.nav.is-stuck) .hero__brand{opacity:0;visibility:hidden}
   .contact__grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  /* 한 칸으로 쌓이는 폭에서는 '칼럼 →' 상자가 맨 아래라 여백을 조금 더 둔다 */
+  .contact{padding-bottom:26px}
   .books{grid-template-columns:1fr 1fr}
   .books__note{grid-column:1/-1;padding-left:0;margin-top:6px}
   .modal{justify-content:center;align-items:flex-end}
@@ -1132,6 +1139,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
 }
 @media (max-width:640px){
   body{font-size:16px}
+  .contact__direct{font-size:14px;letter-spacing:.01em;line-height:2}
   .eyebrow{margin-bottom:16px;font-size:11px}
   .hero h1{font-size:clamp(26px,7.4vw,34px);line-height:1.5}
   .hero__cred{padding-top:15px}
@@ -1157,6 +1165,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
   .modal__bar{padding:16px 20px}
   .m-points p{padding-left:58px}
   .footer__in{flex-direction:column;align-items:flex-start}
+  .footer__info{font-size:14px;line-height:1.75}
 }
 /* ===================================================================
    2026-11-29 · 플랜 탭 버튼 시안 3 수정안 rev2 — 컬러 코딩 매칭형
@@ -1570,14 +1579,11 @@ body{background:var(--ivory)}
         </a>
         <p class="footer__info" style="margin:14px 0 0">
           <b>벨라리치(주)</b> &nbsp;|&nbsp; 대표 김자영<br>
-          서울 서대문구 이화여대길 38, 201-51<br>
-          Tel 010-4825-5383 &nbsp;·&nbsp; Email bellarich7@naver.com<br>
-          카카오채널 pf.kakao.com/_xkySDn
+          서울 서대문구 이화여대1길 38, 201-51호 (대현동, 다올노블리움)<br>
+          Tel 010-4825-5383 &nbsp;·&nbsp; Email bellarich7@naver.com
         </p>
       </div>
-      <p class="footer__info" style="text-align:right">법인특화 부동산자산관리<br>CORPORATE REAL ESTATE &amp; ASSET SOLUTIONS</p>
     </div>
-    <p class="footer__note">© 2026 BELLARICH Co., Ltd. All rights reserved. &nbsp;|&nbsp; 본 페이지에 기재된 소득공제율·세율·운용조건 등은 이해를 돕기 위한 예시이며, 세법 개정과 개인·법인의 상황에 따라 달라질 수 있습니다. 세부 내용은 상담을 통해 확정됩니다.</p>
   </div>
 </footer>
 
