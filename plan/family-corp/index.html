@@ -436,7 +436,10 @@ h2 em{font-style:normal;color:var(--gold-d)}
 
 /* ---------- philosophy ---------- */
 .philo__grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(36px,6vw,88px);align-items:center}
-.venn{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.1vw,26px);width:min(500px,100%);margin:0 auto}
+/* 2026-12-04 자영님 요청: 철학 섹션 벤다이어그램이 너무 커서 도판·아래 문구를 함께
+   지금의 약 78% 크기로 줄인다(PC 500→392px, 폰 352→276px). SVG는 통째로 비율 축소되어
+   원·글자·화살표가 함께 줄고, 아래 설명 문구도 같은 비율로 작아진다. */
+.venn{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,1.8vw,22px);width:min(392px,100%);margin:0 auto}
 /* 2026-11-30: 철학 섹션 벤다이어그램을 1분 진단지(/check/)에 들어 있던 도판으로 교체.
    CFP 로고 · 가는 선 원 세 개 · 교집합을 관통해 아래로 내려가는 긴 화살표 구성은 그대로 두고,
    선 색만 홈페이지 남색(--ink) 한 톤으로 맞춰 인라인 SVG로 그린다(어떤 폭에서도 또렷하게). */
@@ -447,8 +450,8 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .venn__svg .venn__shaft{stroke:#0B1933;stroke-width:6}
 .venn__svg .venn__head{fill:#0B1933}
 .venn__out{width:100%;text-align:center;
-  font-family:var(--serif);font-size:clamp(18px,1.95vw,25px);line-height:1.68;color:#1B2537;font-weight:600}
-.venn__out b{display:block;font-weight:700;color:#0B1933;font-size:1.06em;letter-spacing:.02em;margin-bottom:4px}
+  font-family:var(--serif);font-size:clamp(15px,1.55vw,20px);line-height:1.68;color:#1B2537;font-weight:600}
+.venn__out b{display:block;font-weight:700;color:#0B1933;font-size:1.03em;letter-spacing:.02em;margin-bottom:4px}
 .philo__quote{margin:clamp(30px,4vw,44px) 0 0;padding:22px 0 0;border-top:1px solid var(--line);
   font-family:var(--serif);font-size:clamp(16px,1.55vw,19px);line-height:1.8;color:var(--ink);font-weight:400}
 .philo__quote span{display:block;margin-top:10px;font-family:var(--sans);font-size:13px;letter-spacing:.1em;color:var(--muted-l)}
@@ -970,25 +973,23 @@ h2 em{font-style:normal;color:var(--gold-d)}
   radial-gradient(80% 100% at 78% 100%,rgba(197,164,126,.16) 0%,rgba(197,164,126,0) 62%);pointer-events:none}
 .contact__grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(34px,6vw,80px);align-items:center}
 .contact h2{font-size:clamp(27px,3.6vw,46px)}
-.contact__big{display:inline-flex;align-items:center;gap:14px;margin:clamp(24px,3vw,34px) 0 8px;
-  font-family:var(--latin);font-size:clamp(27px,3.4vw,40px);letter-spacing:.06em;color:#fff;line-height:1.2;
-  border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:10px;transition:border-color .4s}
-.contact__big:hover{border-color:var(--gold)}
-.contact__big span{font-size:11px;letter-spacing:.24em;color:var(--gold);font-family:var(--sans);transform:translateY(-6px)}
+/* 2026-12-04: 왼쪽 큰 전화번호(TEL) 자리를 '1:1 상담 신청 →'(구글 폼) 골드 버튼으로 교체.
+   네이비 바탕에서 가장 먼저 눈에 들어오도록 골드로 꽉 채우고, 옆 상자 버튼보다 한 단계 크게 둔다. */
+.contact__cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  margin:clamp(24px,3vw,32px) 0 18px;min-height:60px;padding:18px 40px;border-radius:999px;
+  background:var(--gold);border:1px solid var(--gold);color:var(--navy);
+  font-family:var(--sans);font-size:clamp(15.5px,1.25vw,17.5px);font-weight:700;letter-spacing:.04em;
+  box-shadow:0 16px 32px -20px rgba(197,164,126,.95);transition:.38s var(--ease)}
+.contact__cta:hover{background:#D2B491;border-color:#D2B491;transform:translateY(-2px);box-shadow:0 20px 34px -20px rgba(197,164,126,1)}
+.contact__cta span{font-size:14px;letter-spacing:0;transform:translateY(-.5px)}
 .contact__mail{font-size:15px;letter-spacing:.03em;color:rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:3px}
 .contact__mail:hover{color:#fff;border-color:var(--gold)}
-.contact__panel{border:1px solid rgba(255,255,255,.14);padding:clamp(24px,3vw,36px);background:rgba(255,255,255,.03);backdrop-filter:blur(2px)}
-.contact__panel h3{font-family:var(--serif);font-size:20px;font-weight:400;margin:0 0 8px;color:#F6F3ED}
-.contact__panel p{margin:0 0 22px;font-size:14.5px;line-height:1.8;color:rgba(245,241,233,.94)}
+.contact__panel{border:1px solid rgba(255,255,255,.14);padding:clamp(22px,2.6vw,32px);background:rgba(255,255,255,.03);backdrop-filter:blur(2px)}
 .contact__acts{display:flex;flex-direction:column;gap:12px}
-.contact__panel .btn{width:100%;min-height:50px;padding:14px 24px;font-size:15.5px;font-weight:700}
-.contact__panel .contact__hours{margin:18px 0 0;font-size:13px;line-height:1.7;color:rgba(242,239,232,.8)}
+/* 세 버튼은 폭·높이를 똑같이 맞춘다(문구 길이가 달라도 한 덩어리로 보이도록) */
+.contact__panel .btn{width:100%;min-height:56px;padding:15px 20px;font-size:15px;font-weight:600;line-height:1.3;text-align:center}
 .btn--outline{border-color:rgba(224,198,158,.78);color:#FFFFFF}
 .btn--outline:hover{background:rgba(197,164,126,.14);border-color:var(--gold);color:#fff}
-.contact__check{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 20px;border-radius:999px;
-  border:1px solid rgba(197,164,126,.42);font-size:13.5px;letter-spacing:.03em;color:var(--gold-l);transition:.35s var(--ease);font-weight:500}
-.contact__check:hover{background:rgba(197,164,126,.12);border-color:var(--gold);color:#fff}
-.contact__check span{font-size:11px}
 .sns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .sns a{width:42px;height:42px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;
   box-shadow:0 8px 20px -12px rgba(0,0,0,.7);transition:transform .3s var(--ease),filter .3s var(--ease),box-shadow .3s var(--ease)}
@@ -1104,7 +1105,8 @@ h2 em{font-style:normal;color:var(--gold-d)}
   .hero__cred{border-top-color:rgba(197,164,126,.26);padding-bottom:clamp(30px,6vw,46px)}
   .hero__scroll{display:none}
   .philo__grid{grid-template-columns:1fr;gap:44px}
-  .venn{width:min(352px,94%)}
+  .venn{width:min(276px,90%)}
+  .contact__cta{width:100%}
   .about__top{gap:30px}
   .about__body{grid-template-columns:1fr;gap:14px}
   .br-logo--nav{height:30px}
