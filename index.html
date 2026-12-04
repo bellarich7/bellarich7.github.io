@@ -263,6 +263,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
 }
 .hero h1 em{font-style:normal;color:var(--gold-l);position:relative;white-space:nowrap}
 .hero__sub{font-size:clamp(15.5px,1.34vw,17.5px);line-height:1.88;color:rgba(255,255,255,.88);max-width:40ch;margin:0 0 clamp(18px,2.4vw,28px);font-weight:400}
+.hero__sub-lead{font-weight:600}
 .hero__sub b{color:#fff;font-family:var(--serif);font-size:clamp(18px,1.6vw,21px);font-weight:700;
   letter-spacing:-.015em;line-height:1.25;white-space:nowrap}
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(18px,2.6vh,30px)}
@@ -1007,7 +1008,8 @@ h2 em{font-style:normal;color:var(--gold-d)}
 .footer__in{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end}
 .footer .logo{font-size:19px;color:rgba(255,255,255,.9)}
 /* 2026-12-04: 주소·전화·이메일만 남기고, 글씨를 한 단계 키워 시원하게 */
-.footer__info{font-size:14.5px;line-height:1.8;letter-spacing:.005em}
+.footer__info{font-size:15px;line-height:1.8;letter-spacing:.005em}
+.footer__addr{letter-spacing:-.01em}
 .footer__info b{color:rgba(255,255,255,.94);font-weight:600}
 
 /* ---------- modal ---------- */
@@ -1163,7 +1165,13 @@ h2 em{font-style:normal;color:var(--gold-d)}
   .modal__bar{padding:16px 20px}
   .m-points p{padding-left:58px}
   .footer__in{flex-direction:column;align-items:flex-start}
-  .footer__info{font-size:14px;line-height:1.75}
+  .footer .wrap{padding:0 14px}
+  .footer__info{font-size:14px;line-height:1.85}
+  .footer__addr{font-size:clamp(12.2px,3.3vw,13.2px);letter-spacing:-.02em}
+}
+/* 아주 좁은 폰(320~344 등): 주소 한 줄이 넘치지 않게 한 단계 더 줄인다. */
+@media (max-width:344px){
+  .footer__addr{font-size:11.2px}
 }
 /* ===================================================================
    2026-11-29 · 플랜 탭 버튼 시안 3 수정안 rev2 — 컬러 코딩 매칭형
@@ -1352,7 +1360,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
       <p class="hero__eyebrow">Corporate Real Estate &amp; Asset Solutions</p>
       <div class="hero__copy">
         <h1>법인 CEO에게는<br>법인을 잘 아는 <em>부동산 전문가</em>가 필요합니다</h1>
-        <p class="hero__sub"><b>법인특화 부동산자산관리</b>, <b>벨라리치(주)</b><br><span class="hero__sub-2">매입·운용·승계·경영지원까지 한 자리에서 설계합니다.</span></p>
+        <p class="hero__sub"><span class="hero__sub-lead">법인특화 부동산자산관리</span><br><b>벨라리치(주)</b><br><span class="hero__sub-2">매입·운용·승계·경영지원까지 한 자리에서 설계합니다.</span></p>
         <div class="hero__actions">
           <a class="btn btn--gold" href="#solutions">솔루션 보기 <span>→</span></a>
           <a class="btn btn--ghost" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" target="_blank" rel="noopener">상담 신청 <span>↗</span></a>
@@ -1660,7 +1668,6 @@ h2 em{font-style:normal;color:var(--gold-d)}
           <h2>법인과 부동산,<br><em>1:1 맞춤 전략</em> 상담</h2>
           <p class="lead">법인·CEO에 맞춘 솔루션을 원스톱으로 제공합니다.<br>지금 상황을 남겨 주시면, 매입부터 승계·경영지원까지 한 번에 설계해 드립니다.</p>
           <a class="contact__cta" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" data-contact-link target="_blank" rel="noopener">1:1 상담 신청 <span>→</span></a>
-          <div class="contact__direct">문의 : <a class="contact__mail" href="mailto:bellarich7@naver.com">bellarich7@naver.com</a>, <a class="contact__mail" href="tel:010-4825-5383">010-4825-5383</a></div>
           <div class="sns">
             <a class="sns__i sns__i--kakao" href="https://pf.kakao.com/_xkySDn" target="_blank" rel="noopener" aria-label="카카오채널" title="카카오채널">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#191919" d="M12 4.3c-4.6 0-8.4 2.9-8.4 6.5 0 2.3 1.5 4.4 3.9 5.6l-.9 3c-.1.3.2.5.5.3l3.4-2.2c.5.1 1 .1 1.5.1 4.6 0 8.4-2.9 8.4-6.5S16.6 4.3 12 4.3z"/></svg>
@@ -1703,8 +1710,9 @@ h2 em{font-style:normal;color:var(--gold-d)}
         </a>
         <p class="footer__info" style="margin:14px 0 0">
           <b>벨라리치(주)</b> &nbsp;|&nbsp; 대표 김자영<br>
-          서울 서대문구 이화여대1길 38, 201-51호 (대현동, 다올노블리움)<br>
-          Tel 010-4825-5383 &nbsp;·&nbsp; Email bellarich7@naver.com
+          <span class="footer__addr">서울 서대문구 이화여대1길 38, 201-51호 (대현동, 다올노블리움)</span><br>
+          Tel 010-4825-5383<br>
+          Email bellarich7@naver.com
         </p>
       </div>
     </div>
