@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /card/
 
 Sitemap: https://bellarich.co.kr/sitemap.xml
