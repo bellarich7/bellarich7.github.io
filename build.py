@@ -492,6 +492,24 @@ def plan_video(pg, title):
         thumb=PLAN_VIDEO_THUMB)
 
 
+# 플랜 상세 페이지 상단 `상담 신청` 버튼 바로 옆 칸에 덧붙는 버튼 — 페이지별로 고를 수 있게 slug 기준으로 둡니다.
+# 지금은 개인소득세 절세 플랜(tax)에만 소득세 절세 계산기(/sim/)를 붙입니다(2026-12-04 자영님 요청).
+# 다른 플랜에도 같은 버튼이 필요하면 이 표에 slug 한 줄만 더하면 됩니다.
+PLAN_HERO_EXTRA = {
+    'tax': dict(href='../../sim/',
+                label='내 소득세 절세 금액 알아보기'),
+}
+
+
+def plan_hero_extra(pg):
+    extra = PLAN_HERO_EXTRA.get(pg['slug'])
+    if not extra:
+        return ''
+    import html as _html
+    return ('        <a class="btn btn--outline" href="%s" target="_blank" rel="noopener">%s <span>↗</span></a>\n'
+            % (_html.escape(extra['href'], quote=True), _html.escape(extra['label'])))
+
+
 def build_plan_pages(css, logo):
     tpl = open(PLAN_SRC, encoding='utf-8').read()
     made = []
@@ -519,6 +537,7 @@ def build_plan_pages(css, logo):
                 .replace('__NO__', pg['no'])
                 .replace('__CAT__', PLAN_GROUP[pg['group']])
                 .replace('__BODY__', body)
+                .replace('__HERO_EXTRA__', plan_hero_extra(pg))
                 .replace('__VIDEO__', plan_video(pg, title)))
         left = re.findall(r'__[A-Z0-9_]+__', page)
         if left:
