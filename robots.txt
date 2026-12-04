@@ -2,4 +2,14 @@ User-agent: *
 Allow: /
 Disallow: /card/
 
+# 링크 미리보기(카카오톡·페이스북·X)는 검색이 아니므로 /card/ 열람 허용
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
 Sitemap: https://bellarich.co.kr/sitemap.xml
