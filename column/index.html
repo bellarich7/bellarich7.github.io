@@ -1392,6 +1392,10 @@ body{background:var(--ivory)}
   border-bottom:1px solid rgba(197,164,126,.5);padding-bottom:2px;transition:.3s var(--ease)}
 .ccta__back:hover{color:#fff;border-bottom-color:var(--gold)}
 
+/* 제목이 두 줄인 카드(07)와 한 줄인 카드의 높이를 맞춘다 */
+@media (min-width:901px){
+  .ccard h3{min-height:2.9em}
+}
 @media (max-width:1080px){
   .ccard{flex:1 1 calc((100% - var(--cg)) / 2);max-width:calc((100% - var(--cg)) / 2)}
 }
