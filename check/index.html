@@ -3055,8 +3055,16 @@ const CATEGORY_META = [
   (function () {
     var fromKakao = false;
     try { fromKakao = !!(new URLSearchParams(window.location.search).get('sid') || '').trim(); } catch (e) {}
-    var screen = document.getElementById('screen-result');
-    if (screen && !fromKakao) screen.classList.add('result-compact');
+    if (fromKakao) return;
+    function apply() {
+      var screen = document.getElementById('screen-result');
+      if (screen) screen.classList.add('result-compact');
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', apply);
+    } else {
+      apply();
+    }
   })();
 
   // ====== SESSION & ANALYTICS STATE ======
