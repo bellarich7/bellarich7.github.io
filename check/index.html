@@ -674,8 +674,10 @@
   }
 
   /* 문항별 진단 의견 (예전 메일 결과지의 6문항 상세 의견) */
-  /* 제출 직후 화면은 등급·점수·핵심 포인트만 보인다 (2026-12-06).
+  /* 제출 직후 화면은 등급·점수 → 이어하기 → 채널 카드만 보인다 (2026-12-06 갱신).
+     핵심 포인트·문항별 의견·상담 신청·공유·만족도는 숨긴다.
      카톡 [결과 확인] 버튼으로 연 화면(?sid=)은 지금처럼 전체가 보인다. */
+  #screen-result.result-compact .findings-card,
   #screen-result.result-compact .qa-card,
   #screen-result.result-compact .cta-card,
   #screen-result.result-compact .share-card,
