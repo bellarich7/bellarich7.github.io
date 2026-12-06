@@ -674,6 +674,13 @@
   }
 
   /* 문항별 진단 의견 (예전 메일 결과지의 6문항 상세 의견) */
+  /* 제출 직후 화면은 등급·점수·핵심 포인트만 보인다 (2026-12-06).
+     카톡 [결과 확인] 버튼으로 연 화면(?sid=)은 지금처럼 전체가 보인다. */
+  #screen-result.result-compact .qa-card,
+  #screen-result.result-compact .cta-card,
+  #screen-result.result-compact .share-card,
+  #screen-result.result-compact .rating-card { display: none !important; }
+
   .qa-card {
     background: #ffffff;
     border: 1px solid #ececec;
@@ -806,6 +813,7 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 16px; font-weight: 800; flex-shrink: 0;
   }
+  .channel-icon.home { background: #0f2547; color: #ffffff; font-size: 10px; letter-spacing: .3px; }
   .channel-icon.yt { background: #ff0033; color: #ffffff; }
   .channel-icon.blog { background: #03c75a; color: #ffffff; }
   .channel-icon.ig { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #ffffff; }
@@ -2907,6 +2915,8 @@ const CATEGORY_META = [
         <div id="findings-list"></div>
       </div>
 
+      <!-- 2026-12-06: 제출 직후 화면에서는 문항별 의견·상담 CTA·공유·만족도를 감춘다.
+           카톡 [결과 확인](?sid=)으로 열린 화면은 전체가 그대로 보인다. -->
       <div class="qa-card" id="qa-card">
         <h3 class="qa-title">문항별 진단 의견</h3>
         <p class="qa-sub">선택하신 답변과, 그 답변이 뜻하는 바를 문항별로 정리했습니다.</p>
@@ -2972,6 +2982,14 @@ const CATEGORY_META = [
       <div class="channels-card">
         <h3 class="channels-title">벨라리치 채널에서 더 보기</h3>
         <div class="channels">
+          <a class="channel" href="https://bellarich.co.kr" target="_blank" rel="noopener">
+            <div class="channel-icon home">BR</div>
+            <div class="channel-text">
+              <div class="channel-name">벨라리치 홈페이지 — 법인 특화 부동산 자산관리</div>
+              <div class="channel-handle">bellarich.co.kr · 15개 플랜 · 무료 1분 진단</div>
+            </div>
+            <div class="channel-arrow">→</div>
+          </a>
           <a class="channel" href="https://www.youtube.com/@bellarich7" target="_blank" rel="noopener">
             <div class="channel-icon yt">▶</div>
             <div class="channel-text">
@@ -3038,6 +3056,16 @@ const CATEGORY_META = [
   // 연결처를 바꾸려면 이 한 줄만 고치면 된다.
   // (예: 'mailto:bellarich7@naver.com?subject=벨라리치 진단 상담 문의')
   const CONSULT_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeeZEUpDlyWBi7OzRZ74psPsoVOPFQLTok7PFqPWt5kHarpFw/viewform';
+
+  // ====== 제출 직후 화면과 카톡 결과지 구분 (2026-12-06) ======
+  // ?sid= 가 있으면 카톡 알림톡의 [결과 확인] 버튼으로 들어온 것 → 결과지 전체를 보여 준다.
+  // ?sid= 가 없으면 설문을 막 끝내고 그 자리에서 결과를 보는 화면 → 등급·점수·핵심 포인트까지만.
+  (function () {
+    var fromKakao = false;
+    try { fromKakao = !!(new URLSearchParams(window.location.search).get('sid') || '').trim(); } catch (e) {}
+    var screen = document.getElementById('screen-result');
+    if (screen && !fromKakao) screen.classList.add('result-compact');
+  })();
 
   // ====== SESSION & ANALYTICS STATE ======
   let sessionId = (function() {
