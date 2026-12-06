@@ -813,13 +813,14 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 16px; font-weight: 800; flex-shrink: 0;
   }
-  .channel-icon.home { background: #0f2547; color: #ffffff; font-size: 10px; letter-spacing: .3px; }
+  .channel-icon.home { background: #ffffff url('/assets/apple-touch-icon.png') center/cover no-repeat; border: 1px solid #e6e0d5; }
   .channel-icon.yt { background: #ff0033; color: #ffffff; }
   .channel-icon.blog { background: #03c75a; color: #ffffff; }
   .channel-icon.ig { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #ffffff; }
   .channel-text { flex: 1; }
-  .channel-name { font-size: 13.5px; font-weight: 700; color: #0f2547; }
-  .channel-handle { font-size: 12px; color: #8a93a8; }
+  .channel-name { font-size: 13.5px; font-weight: 700; color: #0f2547; white-space: nowrap; }
+  .channel-desc { font-size: 12.5px; color: #4a5468; margin-top: 2px; }
+  .channel-handle { font-size: 11.5px; color: #8a93a8; margin-top: 2px; }
   .channel-arrow { color: #b08d4f; font-size: 18px; }
 
   /* Retake button */
@@ -2983,17 +2984,19 @@ const CATEGORY_META = [
         <h3 class="channels-title">벨라리치 채널에서 더 보기</h3>
         <div class="channels">
           <a class="channel" href="https://bellarich.co.kr" target="_blank" rel="noopener">
-            <div class="channel-icon home">BR</div>
+            <div class="channel-icon home" aria-hidden="true"></div>
             <div class="channel-text">
-              <div class="channel-name">벨라리치 홈페이지 — 법인 특화 부동산 자산관리</div>
-              <div class="channel-handle">bellarich.co.kr · 15개 플랜 · 무료 1분 진단</div>
+              <div class="channel-name">벨라리치 홈페이지</div>
+              <div class="channel-desc">법인 특화 부동산 자산관리</div>
+              <div class="channel-handle">bellarich.co.kr · 무료 1분 진단</div>
             </div>
             <div class="channel-arrow">→</div>
           </a>
           <a class="channel" href="https://www.youtube.com/@bellarich7" target="_blank" rel="noopener">
             <div class="channel-icon yt">▶</div>
             <div class="channel-text">
-              <div class="channel-name">유튜브 — 법인 부동산 컨설팅</div>
+              <div class="channel-name">유튜브</div>
+              <div class="channel-desc">법인 부동산 컨설팅</div>
               <div class="channel-handle">@bellarich7 · 실전 사례 · CEO 전략</div>
             </div>
             <div class="channel-arrow">→</div>
@@ -3001,7 +3004,8 @@ const CATEGORY_META = [
           <a class="channel" href="https://blog.naver.com/bellarich1004" target="_blank" rel="noopener">
             <div class="channel-icon blog">N</div>
             <div class="channel-text">
-              <div class="channel-name">네이버 블로그 — 법인 자산 칼럼</div>
+              <div class="channel-name">네이버 블로그</div>
+              <div class="channel-desc">법인 자산 칼럼</div>
               <div class="channel-handle">bellarich1004 · 절세 · 승계 · 가족법인</div>
             </div>
             <div class="channel-arrow">→</div>
