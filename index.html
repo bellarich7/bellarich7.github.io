@@ -262,7 +262,9 @@ h2 em{font-style:normal;color:var(--gold-d)}
   max-width:16em;text-wrap:balance;
 }
 .hero h1 em{font-style:normal;color:var(--gold-l);position:relative;white-space:nowrap}
-.hero__sub{font-size:clamp(15.5px,1.34vw,17.5px);line-height:1.88;color:rgba(255,255,255,.88);max-width:40ch;margin:0 0 clamp(18px,2.4vw,28px);font-weight:400}
+/* 2026-12-07: 히어로 '매입·운용·승계·경영지원…' 줄을 빼면서 위로 뜬 느낌을 없애려고
+   '법인특화 부동산자산관리 / 벨라리치(주)'를 아래로 14px 내리고, 아래 여백은 줄인다. */
+.hero__sub{font-size:clamp(15.5px,1.34vw,17.5px);line-height:1.88;color:rgba(255,255,255,.88);max-width:40ch;margin:14px 0 clamp(12px,1.6vw,18px);font-weight:400}
 .hero__sub-lead{font-weight:600}
 .hero__sub b{color:#fff;font-family:var(--serif);font-size:clamp(18px,1.6vw,21px);font-weight:700;
   letter-spacing:-.015em;line-height:1.25;white-space:nowrap}
@@ -1322,8 +1324,8 @@ h2 em{font-style:normal;color:var(--gold-d)}
         <li><a class="nav__link" href="#about">대표소개</a></li>
         <li><a class="nav__link" href="#philosophy">철학</a></li>
         <li><button class="nav__link" type="button" data-goto="solutions" data-tab="life">생애주기 플랜</button></li>
-        <li><button class="nav__link" type="button" data-goto="solutions" data-tab="suc">부동산·가업 승계</button></li>
-        <li><button class="nav__link" type="button" data-goto="solutions" data-tab="fin">재무·경영지원</button></li>
+        <li><button class="nav__link" type="button" data-goto="solutions" data-tab="suc">승계 플랜</button></li>
+        <li><button class="nav__link" type="button" data-goto="solutions" data-tab="fin">경영지원 플랜</button></li>
       </ul>
     </nav>
     <a class="nav__cta" href="#contact">상담신청</a>
@@ -1337,8 +1339,8 @@ h2 em{font-style:normal;color:var(--gold-d)}
     <li><a href="#about"><em>02</em>대표소개</a></li>
     <li><a href="#philosophy"><em>03</em>철학</a></li>
     <li><button type="button" data-goto="solutions" data-tab="life"><em>04</em>생애주기 플랜</button></li>
-    <li><button type="button" data-goto="solutions" data-tab="suc"><em>05</em>부동산·가업 승계</button></li>
-    <li><button type="button" data-goto="solutions" data-tab="fin"><em>06</em>법인 재무·경영지원 플랜</button></li>
+    <li><button type="button" data-goto="solutions" data-tab="suc"><em>05</em>승계 플랜</button></li>
+    <li><button type="button" data-goto="solutions" data-tab="fin"><em>06</em>경영지원 플랜</button></li>
     <li><a href="#contact"><em>07</em>상담신청</a></li>
   </ul>
   <div class="mm-foot">
@@ -1360,7 +1362,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
       <p class="hero__eyebrow">Corporate Real Estate &amp; Asset Solutions</p>
       <div class="hero__copy">
         <h1>법인 CEO에게는<br>법인을 잘 아는 <em>부동산 전문가</em>가 필요합니다</h1>
-        <p class="hero__sub"><span class="hero__sub-lead">법인특화 부동산자산관리</span><br><b>벨라리치(주)</b><br><span class="hero__sub-2">매입·운용·승계·경영지원까지 한 자리에서 설계합니다.</span></p>
+        <p class="hero__sub"><span class="hero__sub-lead">법인특화 부동산자산관리</span><br><b>벨라리치(주)</b></p>
         <div class="hero__actions">
           <a class="btn btn--gold" href="#solutions">솔루션 보기 <span>→</span></a>
           <a class="btn btn--ghost" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" target="_blank" rel="noopener">상담 신청 <span>↗</span></a>
@@ -1559,7 +1561,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
       <div class="sol__head rv">
         <p class="eyebrow">Solutions</p>
         <h2>법인과 부동산을 잇는<br>솔루션 <em>메뉴</em></h2>
-        <p class="lead">법인CEO의 생애주기를 따라가는 부동산 플랜, 부동산·가업 승계 플랜, 그리고 법인 재무·경영지원 플랜. 세 갈래의 메뉴에서 지금 필요한 전략을 고르시면, 플랜 단추를 눌러 상세 내용을 확인하실 수 있습니다.</p>
+        <p class="lead">법인CEO의 생애주기를 따라가는 부동산 플랜, 승계 플랜, 그리고 경영지원 플랜. 세 갈래의 메뉴에서 지금 필요한 전략을 고르시면, 플랜 단추를 눌러 상세 내용을 확인하실 수 있습니다.</p>
       </div>
 
       <p class="solnote">* 상품별 버튼을 눌러보세요</p>
@@ -1598,7 +1600,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
 
       <div class="solgroup solgroup--suc rv" id="panel-suc">
         <div class="solgroup__head">
-          <h3 class="solgroup__title">부동산·가업 승계 플랜</h3>
+          <h3 class="solgroup__title">승계 플랜</h3>
         </div>
         <div class="solrow solrow--4">
           <a class="solbtn" href="/plan/in-kind/">
@@ -1622,7 +1624,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
 
       <div class="solgroup solgroup--fin rv" id="panel-fin">
         <div class="solgroup__head">
-          <h3 class="solgroup__title">법인 재무·경영지원 플랜</h3>
+          <h3 class="solgroup__title">경영지원 플랜</h3>
         </div>
         <div class="solrow solrow--5">
           <a class="solbtn" href="/plan/credit/">
@@ -1961,47 +1963,47 @@ h2 em{font-style:normal;color:var(--gold-d)}
   "html": "<p class=\"m-lead\">부동산과 현금, 두 축의 자산운용. 자산 규모와 투자기간에 맞춰 실물운용과 대체투자를 함께 설계합니다.</p><h4>부동산 / 현금 자산운용</h4><div class=\"table-wrap\"><table class=\"m-table m-table--kv\"><caption>서비스 개요</caption><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td class=\"hl\">투자기간</td><td>연단위 / 3년</td></tr><tr><td class=\"hl\">자산범위</td><td>5억 이상</td></tr><tr><td class=\"hl\">서비스비용</td><td>자산 0.5~1%</td></tr><tr><td class=\"hl\">투자성과수수료</td><td>10~30%</td></tr></tbody></table></div><h4>운용대상</h4><div class=\"table-wrap\"><table class=\"m-table m-table--kv\"><caption>실물운용 · 현금운용</caption><thead><tr><th>구분</th><th>운용대상</th></tr></thead><tbody><tr><td class=\"hl\">실물운용 / 부동산투자</td><td>경공매 · 매매 · 개발</td></tr><tr><td class=\"hl\">현금운용 / 대체투자</td><td>NPL · P2P · 재개발재건축 · 부동산 공간개발 · 부동산 시행개발 · 기타 부동산관련 자산운용</td></tr></tbody></table></div><h4>현금 자산운용 (대체투자)</h4><div class=\"table-wrap\"><table class=\"m-table m-table--kv\"><caption>서비스 개요</caption><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td class=\"hl\">투자기간</td><td>연단위</td></tr><tr><td class=\"hl\">자산범위</td><td>0.3억 이상</td></tr><tr><td class=\"hl\">서비스비용</td><td>자산 0.6~3%</td></tr><tr><td class=\"hl\">투자성과수수료</td><td>10~30%</td></tr></tbody></table></div><div class=\"table-wrap\"><table class=\"m-table m-table--kv\"><caption>운용대상</caption><thead><tr><th>구분</th><th>운용대상</th></tr></thead><tbody><tr><td class=\"hl\">투자방식</td><td>개별투자 · 공동투자 · 벤처투자 · 사모펀드</td></tr><tr><td class=\"hl\">운용대상</td><td>NPL · P2P · 재개발재건축 · 부동산 공간개발 · 부동산 시행개발 · 기타 부동산관련 자산운용</td></tr></tbody></table></div><p class=\"m-note\">※ 투자기간·자산범위·비용·성과수수료는 자산과 전략에 따라 달라지며, 개별 상담에서 확정됩니다. 투자에는 원금 손실 위험이 있습니다.</p><div class=\"m-cta\"><p>이 플랜이 궁금하시다면 상담을 신청해 주세요.</p><a class=\"btn btn--navy\" href=\"https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform\" target=\"_blank\" rel=\"noopener\">상담 신청 <span>→</span></a></div>"
  },
  "suc1": {
-  "cat": "부동산·가업 승계",
+  "cat": "승계 플랜",
   "title": "부동산 승계 플랜",
   "html": "<p class=\"m-lead\">현물출자 등 법인 활용 전문. 개인 부동산을 법인화해 자녀와 자녀법인으로 승계하고, 법인 부동산의 개인화와 개인 부동산의 법인화를 함께 설계합니다.</p><h4>주요 내용</h4><ul><li>개인부동산의 <b>현물출자·법인전환</b> 구조 검토</li><li>양도차익·취득세·법인세를 함께 보는 <b>절세 시나리오</b></li><li><b>자녀법인 지분 이전</b>을 통한 단계적 승계 설계</li><li>승계 후 부동산 <b>활용(임대·개발)</b> 전략 연계</li></ul><h4>Point</h4><div class=\"m-points\"><p><b>Point 1</b>부동산 가치평가와 세부담 시뮬레이션을 먼저 진행합니다.</p><p><b>Point 2</b>법인전환·자녀법인·주식이동 등 법인컨설팅을 병행합니다.</p></div><div class=\"m-cta\"><p>이 플랜이 궁금하시다면 상담을 신청해 주세요.</p><a class=\"btn btn--navy\" href=\"https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform\" target=\"_blank\" rel=\"noopener\">상담 신청 <span>→</span></a></div>"
  },
  "suc2": {
-  "cat": "가업승계",
+  "cat": "승계 플랜",
   "title": "자녀 창업법인으로 가업승계",
   "html": "<p class=\"m-lead\">자녀 창업법인을 활용한 승계. 요건 진단부터 지분·경영권 이전까지, 가업을 이어가는 로드맵을 만듭니다.</p><h4>주요 내용</h4><ul><li>자녀 명의 <b>창업법인 설립</b> 및 사업 연계 구조</li><li><b>가업승계 증여특례</b> 요건 사전 점검</li><li><b>지분·경영권 이전</b> 로드맵과 시점 설계</li><li>승계 후 <b>가족법인 자산운용</b></li></ul><h4>Point</h4><div class=\"m-points\"><p><b>Point 1</b>업종·매출·고용 등 사전 요건을 먼저 진단합니다.</p><p><b>Point 2</b>증여·상속 시점과 재원 마련을 함께 설계합니다.</p></div><div class=\"m-cta\"><p>이 플랜이 궁금하시다면 상담을 신청해 주세요.</p><a class=\"btn btn--navy\" href=\"https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform\" target=\"_blank\" rel=\"noopener\">상담 신청 <span>→</span></a></div>"
  },
  "suc3": {
-  "cat": "가업승계",
+  "cat": "승계 플랜",
   "title": "가업상속공제 · 증여특례",
   "html": "<p class=\"m-lead\">가업상속공제와 가업승계 증여특례는 요건 충족이 핵심입니다. 사후관리까지 감당할 수 있는 구조인지 먼저 따져봅니다.</p><h4>주요 내용</h4><ul><li>가업상속공제 <b>요건(업종·기간·고용·자산)</b> 진단</li><li><b>가업승계 증여특례</b>를 활용한 사전증여 설계</li><li>사후관리 요건 <b>체크리스트</b>와 이행 점검</li><li>승계 후 <b>지배구조</b> 정리</li></ul><h4>Point</h4><div class=\"m-points\"><p><b>Point 1</b>공제·특례의 사후관리 요건까지 미리 확인합니다.</p><p><b>Point 2</b>가업용 자산과 비사업용 자산을 구분해 설계합니다.</p></div><div class=\"m-cta\"><p>이 플랜이 궁금하시다면 상담을 신청해 주세요.</p><a class=\"btn btn--navy\" href=\"https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform\" target=\"_blank\" rel=\"noopener\">상담 신청 <span>→</span></a></div>"
  },
  "suc4": {
-  "cat": "가업승계",
+  "cat": "승계 플랜",
   "title": "상속 / 증여 신탁",
   "html": "<p class=\"m-lead\">세무만으로는 완성되지 않는 승계. 유언·신탁 등 법적 수단을 함께 설계합니다.</p><h4>주요 내용</h4><ul><li><b>유언·신탁</b> 등 법적 수단을 통한 승계 설계</li><li><b>신탁</b>을 통한 재산 관리와 권한 유보 구조</li><li>상속인 간 <b>분쟁 예방</b> 구조</li><li><b>법무법인 서초 자산관리센터</b> 협업</li></ul><h4>Point</h4><div class=\"m-points\"><p><b>Point 1</b>세무 설계와 법률 설계를 한 흐름으로 맞춥니다.</p><p><b>Point 2</b>가족 구성과 사업 구조에 맞는 신탁 활용 방안을 검토합니다.</p></div><div class=\"m-cta\"><p>이 플랜이 궁금하시다면 상담을 신청해 주세요.</p><a class=\"btn btn--navy\" href=\"https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform\" target=\"_blank\" rel=\"noopener\">상담 신청 <span>→</span></a></div>"
  },
  "fin1": {
-  "cat": "법인재무·경영지원",
+  "cat": "경영지원 플랜",
   "title": "재무구조개선 / 신용등급 개선",
   "html": "<p class=\"m-lead\">부동산과 법인 재무는 서로를 끌어당깁니다. 보유부동산을 활용해 기업의 재무구조와 신용등급을 개선하는 전략을 설계합니다.</p><h4>주요 내용</h4><ul><li><b>재무제표·부채구조</b> 진단 및 개선안</li><li><b>가지급금 정리</b>와 자본확충 시나리오</li><li><b>신용등급 개선</b>을 위한 재무지표 관리</li><li>금융기관 협의를 통한 <b>자금조달 구조</b></li></ul><h4>Point</h4><div class=\"m-points\"><p><b>Point 1</b>개인·법인 자산을 함께 놓고 개선 여지를 찾습니다.</p><p><b>Point 2</b>개선안이 세무·지분에 미치는 영향까지 검토합니다.</p></div><div class=\"m-cta\"><p>이 플랜이 궁금하시다면 상담을 신청해 주세요.</p><a class=\"btn btn--navy\" href=\"https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform\" target=\"_blank\" rel=\"noopener\">상담 신청 <span>→</span></a></div>"
  },
  "fin2": {
-  "cat": "법인재무·경영지원",
+  "cat": "경영지원 플랜",
   "title": "사내근로복지기금 도입 및 운용",
   "html": "<p class=\"m-lead\">기업에 쌓인 자산을 근로자 복지로, 다시 기업의 안정으로. 사내근로복지기금의 도입과 운용을 함께 설계합니다.</p><h4>주요 내용</h4><ul><li><b>도입 요건·절차</b>와 출연 구조</li><li>기금 <b>운용 전략</b>(부동산 포함)</li><li><b>세제 혜택</b>과 회계 처리 검토</li><li>근로자 복지·인력 유지 효과</li></ul><h4>Point</h4><div class=\"m-points\"><p><b>Point 1</b>출연 재원과 손금 인정 범위를 먼저 확인합니다.</p><p><b>Point 2</b>기금 운용자산의 취득·처분 절차를 함께 설계합니다.</p></div><div class=\"m-cta\"><p>이 플랜이 궁금하시다면 상담을 신청해 주세요.</p><a class=\"btn btn--navy\" href=\"https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform\" target=\"_blank\" rel=\"noopener\">상담 신청 <span>→</span></a></div>"
  },
  "fin3": {
-  "cat": "법인재무·경영지원",
+  "cat": "경영지원 플랜",
   "title": "주주이익 환원 · 지배구조 개선",
   "html": "<p class=\"m-lead\">법인에 쌓인 잉여금을 어떻게 꺼내고, 차명주식과 지분을 어떻게 바로 세울 것인가. 두 가지를 한 번에 설계합니다.</p><h4>주요 내용</h4><ul><li>잉여금 처리 방안 <b>비교</b>(배당·급여·퇴직금 등)</li><li><b>CEO 보수·퇴직금</b> 설계와 절세</li><li><b>차명주식·명의신탁</b> 정리와 주식 이동·지분 조정</li><li><b>경영권 안정화</b>와 특수관계자 거래 정비</li></ul><h4>Point</h4><div class=\"m-points\"><p><b>Point 1</b>회사에 남길 자금과 개인에게 옮길 자금을 구분합니다.</p><p><b>Point 2</b>정리 과정의 증여·양도세 이슈와 향후 승계 순서를 함께 봅니다.</p></div><div class=\"m-cta\"><p>이 플랜이 궁금하시다면 상담을 신청해 주세요.</p><a class=\"btn btn--navy\" href=\"https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform\" target=\"_blank\" rel=\"noopener\">상담 신청 <span>→</span></a></div>"
  },
  "fin5": {
-  "cat": "법인재무·경영지원",
+  "cat": "경영지원 플랜",
   "title": "개인사업자 법인전환",
   "html": "<p class=\"m-lead\">개인사업자에서 법인으로. 사업은 그대로 두고, 세제와 자산 구조만 바꿉니다.</p><h4>주요 내용</h4><ul><li>개인사업자 → <b>법인전환</b> 절차와 세제</li><li><b>자산·부채 이전</b> 방식</li><li>업종·사업구조에 맞는 <b>법인 형태</b> 선택</li><li>전환 후 <b>세무·회계</b> 정착 지원</li></ul><h4>Point</h4><div class=\"m-points\"><p><b>Point 1</b>부동산 보유 사업자의 전환은 취득세·양도세를 함께 봅니다.</p><p><b>Point 2</b>전환 후 대표 보수·배당 구조까지 설계합니다.</p></div><div class=\"m-cta\"><p>이 플랜이 궁금하시다면 상담을 신청해 주세요.</p><a class=\"btn btn--navy\" href=\"https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform\" target=\"_blank\" rel=\"noopener\">상담 신청 <span>→</span></a></div>"
  },
  "fin6": {
-  "cat": "법인재무·경영지원",
+  "cat": "경영지원 플랜",
   "title": "M&A · 분할합병 · 법인설립·창업지원",
   "html": "<p class=\"m-lead\">사업이 커지거나 흔들릴 때, 그리고 새로 시작할 때. 조직과 자금의 구조를 함께 짭니다.</p><h4>주요 내용</h4><ul><li><b>M&amp;A·분할·합병</b> 구조 검토와 <b>회생·워크아웃</b> 대응</li><li>조직·자산 <b>재배치</b>와 거래 리스크 점검</li><li><b>법인 설립</b>과 사업 구조 선택, 창업자금·정책자금 연계</li><li><b>기업부설연구소·벤처인증</b> 등 인증 지원</li></ul><h4>Point</h4><div class=\"m-points\"><p><b>Point 1</b>부동산 자산이 있는 법인의 분할·합병은 세제 요건을 먼저 봅니다.</p><p><b>Point 2</b>자녀 창업법인은 가업승계 구조와 함께 설계합니다.</p></div><div class=\"m-cta\"><p>이 플랜이 궁금하시다면 상담을 신청해 주세요.</p><a class=\"btn btn--navy\" href=\"https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform\" target=\"_blank\" rel=\"noopener\">상담 신청 <span>→</span></a></div>"
  }
