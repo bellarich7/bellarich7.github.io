@@ -261,7 +261,9 @@ h2 em{font-style:normal;color:var(--gold-d)}
   max-width:16em;text-wrap:balance;
 }
 .hero h1 em{font-style:normal;color:var(--gold-l);position:relative;white-space:nowrap}
-.hero__sub{font-size:clamp(15.5px,1.34vw,17.5px);line-height:1.88;color:rgba(255,255,255,.88);max-width:40ch;margin:0 0 clamp(18px,2.4vw,28px);font-weight:400}
+/* 2026-12-07: 히어로 '매입·운용·승계·경영지원…' 줄을 빼면서 위로 뜬 느낌을 없애려고
+   '법인특화 부동산자산관리 / 벨라리치(주)'를 아래로 14px 내리고, 아래 여백은 줄인다. */
+.hero__sub{font-size:clamp(15.5px,1.34vw,17.5px);line-height:1.88;color:rgba(255,255,255,.88);max-width:40ch;margin:14px 0 clamp(12px,1.6vw,18px);font-weight:400}
 .hero__sub-lead{font-weight:600}
 .hero__sub b{color:#fff;font-family:var(--serif);font-size:clamp(18px,1.6vw,21px);font-weight:700;
   letter-spacing:-.015em;line-height:1.25;white-space:nowrap}
@@ -1322,7 +1324,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
         <li><a class="nav__link" href="#philosophy">철학</a></li>
         <li><button class="nav__link" type="button" data-goto="solutions" data-tab="life">생애주기 플랜</button></li>
         <li><button class="nav__link" type="button" data-goto="solutions" data-tab="suc">__SUC_SHORT__</button></li>
-        <li><button class="nav__link" type="button" data-goto="solutions" data-tab="fin">재무·경영지원</button></li>
+        <li><button class="nav__link" type="button" data-goto="solutions" data-tab="fin">경영지원 플랜</button></li>
       </ul>
     </nav>
     <a class="nav__cta" href="#contact">상담신청</a>
@@ -1337,7 +1339,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
     <li><a href="#philosophy"><em>03</em>철학</a></li>
     <li><button type="button" data-goto="solutions" data-tab="life"><em>04</em>생애주기 플랜</button></li>
     <li><button type="button" data-goto="solutions" data-tab="suc"><em>05</em>__SUC_SHORT__</button></li>
-    <li><button type="button" data-goto="solutions" data-tab="fin"><em>06</em>법인 재무·경영지원 플랜</button></li>
+    <li><button type="button" data-goto="solutions" data-tab="fin"><em>06</em>경영지원 플랜</button></li>
     <li><a href="#contact"><em>07</em>상담신청</a></li>
   </ul>
   <div class="mm-foot">
@@ -1359,7 +1361,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
       <p class="hero__eyebrow">Corporate Real Estate &amp; Asset Solutions</p>
       <div class="hero__copy">
         <h1>법인 CEO에게는<br>법인을 잘 아는 <em>부동산 전문가</em>가 필요합니다</h1>
-        <p class="hero__sub"><span class="hero__sub-lead">법인특화 부동산자산관리</span><br><b>벨라리치(주)</b><br><span class="hero__sub-2">매입·운용·승계·경영지원까지 한 자리에서 설계합니다.</span></p>
+        <p class="hero__sub"><span class="hero__sub-lead">법인특화 부동산자산관리</span><br><b>벨라리치(주)</b></p>
         <div class="hero__actions">
           <a class="btn btn--gold" href="#solutions">솔루션 보기 <span>→</span></a>
           <a class="btn btn--ghost" href="https://docs.google.com/forms/d/1pvpYq1jJblmrxjHUQeo-nbmB_C3n87T8OCYVzhN5aZE/viewform" target="_blank" rel="noopener">상담 신청 <span>↗</span></a>
@@ -1558,7 +1560,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
       <div class="sol__head rv">
         <p class="eyebrow">Solutions</p>
         <h2>법인과 부동산을 잇는<br>솔루션 <em>메뉴</em></h2>
-        <p class="lead">법인CEO의 생애주기를 따라가는 부동산 플랜, __SUC_NAME__, 그리고 법인 재무·경영지원 플랜. 세 갈래의 메뉴에서 지금 필요한 전략을 고르시면, 플랜 단추를 눌러 상세 내용을 확인하실 수 있습니다.</p>
+        <p class="lead">법인CEO의 생애주기를 따라가는 부동산 플랜, __SUC_NAME__, 그리고 경영지원 플랜. 세 갈래의 메뉴에서 지금 필요한 전략을 고르시면, 플랜 단추를 눌러 상세 내용을 확인하실 수 있습니다.</p>
       </div>
 
       <p class="solnote">* 상품별 버튼을 눌러보세요</p>
@@ -1597,7 +1599,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
 
       <div class="solgroup solgroup--suc rv" id="panel-suc">
         <div class="solgroup__head">
-          <h3 class="solgroup__title">부동산·가업 승계 플랜</h3>
+          <h3 class="solgroup__title">승계 플랜</h3>
         </div>
         <div class="solrow solrow--4">
           <a class="solbtn" href="/plan/in-kind/">
@@ -1621,7 +1623,7 @@ h2 em{font-style:normal;color:var(--gold-d)}
 
       <div class="solgroup solgroup--fin rv" id="panel-fin">
         <div class="solgroup__head">
-          <h3 class="solgroup__title">법인 재무·경영지원 플랜</h3>
+          <h3 class="solgroup__title">경영지원 플랜</h3>
         </div>
         <div class="solrow solrow--5">
           <a class="solbtn" href="/plan/credit/">
